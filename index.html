@@ -18,6 +18,7 @@
     <p>Enter when you are busy once, then reuse it for every group.</p>
     <button id="sign-in" type="button" hidden>Sign in with Google</button>
     <p id="welcome-note" role="status">Loading…</p>
+    <a href="privacy.html">Privacy</a>
   </section>
 
   <nav id="tabs" aria-label="Pages">
@@ -47,6 +48,15 @@
       <button id="import" type="button">Import .ics</button>
       <input id="file" type="file" accept=".ics,text/calendar" hidden>
     </div>
+    <section id="tour" aria-labelledby="tour-title" hidden>
+      <div class="line">
+        <p id="tour-step"></p>
+        <button id="tour-skip" type="button">Skip</button>
+      </div>
+      <h2 id="tour-title"></h2>
+      <p id="tour-text"></p>
+      <button id="tour-go" class="primary" type="button"></button>
+    </section>
     <div id="log" role="log" tabindex="0" aria-label="Messages"></div>
     <div id="options" hidden>
       <label id="all-day-row"><input id="all-day" type="checkbox"> <span id="all-day-text"></span></label>

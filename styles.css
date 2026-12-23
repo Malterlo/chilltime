@@ -38,6 +38,26 @@ body.signed-out { grid-template: 1fr / 1fr; }
 #welcome p { color: var(--muted); }
 #sign-in { width: 100%; background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 
+#welcome a, .article a { color: var(--accent); }
+
+/* Privacy page */
+body.article { display: block; height: auto; }
+.article main { max-width: 640px; margin: 0 auto; padding: 16px 16px 48px; }
+.article main > a { display: inline-flex; align-items: center; min-height: 44px; }
+.article h1 { font-size: 1.75rem; }
+.article h2 { margin: 28px 0 8px; font-size: 1.125rem; }
+.article ul { padding-left: 20px; }
+.article li { margin: 6px 0; }
+
+/* First run */
+#tour { padding: 4px 12px 12px; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--bg); }
+#tour h2 { margin: 0; font-size: 1.0625rem; }
+#tour p { margin: 2px 0 0; font-size: .9375rem; }
+#tour-skip { border-color: transparent; margin-right: -12px; color: var(--muted); }
+#tour-go { margin-top: 10px; }
+@media (max-width: 899px) { .touring #log { max-height: 13dvh; } }
+#tour #tour-step { margin: 0; font-size: .8125rem; color: var(--muted); }
+
 /* Week grid */
 .scroller { overflow-y: auto; border-block: 1px solid var(--line); }
 .heads, .grid { display: grid; grid-template-columns: 38px repeat(7, minmax(0, 1fr)); }
