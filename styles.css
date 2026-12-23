@@ -88,6 +88,9 @@ body.article { display: block; height: auto; }
 }
 .block b { font-weight: 650; }
 .block.busy { border: 0; border-left: 3px solid var(--accent); background: var(--busy); color: var(--busy-text); }
+.c-green { --c: var(--c-green); } .c-blue { --c: var(--c-blue); } .c-purple { --c: var(--c-purple); } .c-pink { --c: var(--c-pink); }
+.c-red { --c: var(--c-red); } .c-orange { --c: var(--c-orange); } .c-yellow { --c: var(--c-yellow); } .c-gray { --c: var(--c-gray); }
+.block.busy[class*=" c-"] { border-left-color: var(--c); background: color-mix(in srgb, var(--c) 24%, var(--bg)); color: var(--text); }
 .block.draft {
   z-index: 1;
   border: 2px dashed var(--draft-line);
@@ -178,6 +181,26 @@ dialog::backdrop { background: rgb(0 0 0 / .4); }
 dialog h2 { margin: 0; font-size: 1.125rem; }
 dialog p { margin: 4px 0 16px; color: var(--muted); }
 dialog button { display: block; width: 100%; margin-top: 8px; }
+#details { max-height: calc(100dvh - 24px); width: min(380px, calc(100vw - 24px)); }
+#edit { display: block; }
+#edit > p { margin: 4px 0 12px; }
+#edit #edit-note { margin: 10px 0 0; color: var(--now); }
+#edit .field input { width: 100%; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--bg); font-weight: 400; }
+#edit fieldset { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; padding: 0; border: 0; min-width: 0; }
+#edit legend { padding: 0 0 4px; font-weight: 600; }
+#edit .pair { margin-bottom: 12px; }
+.swatch, .day-toggle { position: relative; display: grid; place-items: center; min-width: 44px; height: 44px; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; font-size: .875rem; }
+.swatch input, .day-toggle input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.swatch[class*=" c-"] { background: color-mix(in srgb, var(--c) 24%, var(--bg)); border: 2px solid var(--c); }
+.swatch:not([class*=" c-"]) { padding: 0 10px; }
+.swatch:has(:checked) { outline: 3px solid var(--text); outline-offset: -1px; font-weight: 600; }
+.swatch[class*=" c-"]:has(:checked) span::before { content: "✓"; font-weight: 700; }
+#edit-days { display: grid !important; grid-template-columns: repeat(7, 1fr); gap: 4px !important; }
+#edit-days[hidden] { display: none !important; }
+#edit-days legend { grid-column: 1 / -1; }
+.day-toggle { min-width: 0; }
+.day-toggle:has(:checked) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.swatch:has(:focus-visible), .day-toggle:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
 #remove { color: var(--now); }
 
 @media (min-width: 900px) {

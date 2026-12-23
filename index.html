@@ -74,12 +74,28 @@
   </section>
 
   <dialog id="details" aria-labelledby="details-title">
-    <h2 id="details-title"></h2>
-    <p id="details-text"></p>
-    <button id="name" type="button">Rename</button>
-    <button id="skip" type="button">Skip this date only</button>
-    <button id="remove" type="button">Delete every date</button>
-    <button id="close" type="button">Close</button>
+    <form id="edit" novalidate>
+      <h2 id="details-title">Edit busy time</h2>
+      <p id="details-text"></p>
+      <label class="field">Name <input id="edit-name" maxlength="60" autocomplete="off" placeholder="Gym"></label>
+      <fieldset id="edit-colors"><legend>Color</legend></fieldset>
+      <div id="edit-when">
+        <fieldset id="edit-days"><legend>Days</legend></fieldset>
+        <div class="pair">
+          <label class="field">Starts <input id="edit-start" type="time"></label>
+          <label class="field">Ends <input id="edit-end" type="time"></label>
+        </div>
+        <div class="pair">
+          <label class="field"><span id="edit-from-text">From</span> <input id="edit-from" type="date"></label>
+          <label class="field" id="edit-to-row">Until <input id="edit-to" type="date"></label>
+        </div>
+      </div>
+      <p id="edit-note" role="status"></p>
+      <button class="primary">Save changes</button>
+      <button id="skip" type="button">Skip this date only</button>
+      <button id="remove" type="button">Delete every date</button>
+      <button id="close" type="button">Close</button>
+    </form>
   </dialog>
 </body>
 </html>
