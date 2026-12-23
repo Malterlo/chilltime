@@ -5,12 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>My week</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
 </head>
-<body>
+<body class="signed-out">
+  <section id="welcome">
+    <img src="logo.svg" alt="" width="64" height="64">
+    <h1>Find a time without 50 messages</h1>
+    <p>Enter when you are busy once, then reuse it for every group.</p>
+    <button id="sign-in" type="button" hidden>Sign in with Google</button>
+    <p id="welcome-note" role="status">Loading…</p>
+  </section>
+
+  <nav id="tabs" aria-label="Pages">
+    <a id="tab-week" href="#/">My week</a>
+    <a id="tab-groups" href="#/groups">Groups <span id="badge" hidden></span></a>
+  </nav>
+  <section id="groups" aria-label="Groups"></section>
+
   <header>
     <h1 id="range"></h1>
     <nav aria-label="Week">
@@ -20,14 +35,15 @@
     </nav>
   </header>
 
-  <main id="scroller" tabindex="0" aria-label="Week calendar">
-    <div id="heads"></div>
-    <div id="grid"></div>
+  <main id="scroller" class="scroller" tabindex="0" aria-label="Week calendar">
+    <div id="heads" class="heads"></div>
+    <div id="grid" class="grid"></div>
   </main>
 
   <section id="chat" aria-label="Add busy time">
     <div id="top">
-      <p id="sample">Sample data. Nothing is kept after you reload.</p>
+      <p id="account"></p>
+      <button id="sign-out" type="button">Sign out</button>
       <button id="import" type="button">Import .ics</button>
       <input id="file" type="file" accept=".ics,text/calendar" hidden>
     </div>
@@ -42,7 +58,7 @@
     </div>
     <form id="form">
       <label for="text" class="hidden">When are you busy?</label>
-      <input id="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Mon Wed 9-11, Jan 11 to May 7">
+      <input id="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Gym Mon Wed 6-7pm until May 7">
       <button id="send">Send</button>
     </form>
   </section>
@@ -50,6 +66,7 @@
   <dialog id="details" aria-labelledby="details-title">
     <h2 id="details-title"></h2>
     <p id="details-text"></p>
+    <button id="name" type="button">Rename</button>
     <button id="skip" type="button">Skip this date only</button>
     <button id="remove" type="button">Delete every date</button>
     <button id="close" type="button">Close</button>
