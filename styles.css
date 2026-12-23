@@ -141,6 +141,7 @@ body.article { display: block; height: auto; }
 #groups .hint a { color: inherit; font-weight: 600; }
 .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .rows li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.rows li > button { flex: none; }
 .rows li > a { flex: 1; padding: 8px 0; font-weight: 600; text-decoration: none; }
 .rows span { display: block; font-size: .8125rem; font-weight: 400; color: var(--muted); }
 .line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
