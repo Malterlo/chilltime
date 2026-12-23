@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>My week</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1 id="range"></h1>
+    <nav aria-label="Week">
+      <button id="prev" type="button" aria-label="Previous week">‹</button>
+      <button id="today" type="button">Today</button>
+      <button id="next" type="button" aria-label="Next week">›</button>
+    </nav>
+  </header>
+
+  <main id="scroller" tabindex="0" aria-label="Week calendar">
+    <div id="heads"></div>
+    <div id="grid"></div>
+  </main>
+
+  <section id="chat" aria-label="Add busy time">
+    <div id="top">
+      <p id="sample">Sample data. Nothing is kept after you reload.</p>
+      <button id="import" type="button">Import .ics</button>
+      <input id="file" type="file" accept=".ics,text/calendar" hidden>
+    </div>
+    <div id="log" role="log" tabindex="0" aria-label="Messages"></div>
+    <div id="options" hidden>
+      <label id="all-day-row"><input id="all-day" type="checkbox"> <span id="all-day-text"></span></label>
+      <label id="replace-row"><input id="replace" type="checkbox" checked> Replace my earlier import</label>
+    </div>
+    <div id="actions" hidden>
+      <button id="discard" type="button">Discard</button>
+      <button id="save" type="button">Save</button>
+    </div>
+    <form id="form">
+      <label for="text" class="hidden">When are you busy?</label>
+      <input id="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Mon Wed 9-11, Jan 11 to May 7">
+      <button id="send">Send</button>
+    </form>
+  </section>
+
+  <dialog id="details" aria-labelledby="details-title">
+    <h2 id="details-title"></h2>
+    <p id="details-text"></p>
+    <button id="skip" type="button">Skip this date only</button>
+    <button id="remove" type="button">Delete every date</button>
+    <button id="close" type="button">Close</button>
+  </dialog>
+</body>
+</html>

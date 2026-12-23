@@ -1,0 +1,39 @@
+/* Every color, font and radius lives here. A new theme only replaces these. */
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 8px;
+  --hour: 44px;
+
+  --bg: #ffffff;
+  --surface: #f5f7f6;
+  --line: #e1e6e4;
+  --text: #17211e;
+  --muted: #5a6863;
+  --accent: #0b6b57;
+  --on-accent: #ffffff;
+  --busy: #cfe5de;
+  --busy-text: #0d3f34;
+  --draft: #fff3d6;
+  --draft-stripe: #ffe3a3;
+  --draft-line: #a86400;
+  --draft-text: #5c3700;
+  --now: #c8322b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121715;
+    --surface: #1b2220;
+    --line: #2c3633;
+    --text: #e8eeec;
+    --muted: #9fada8;
+    --accent: #6fcfb7;
+    --on-accent: #08241d;
+    --busy: #1f4a3f;
+    --busy-text: #d3efe7;
+    --draft: #3b2c10;
+    --draft-stripe: #503b14;
+    --draft-line: #e5a93b;
+    --draft-text: #ffe2a8;
+    --now: #ff7a70;
+  }
+}
