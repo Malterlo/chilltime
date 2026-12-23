@@ -97,6 +97,9 @@ body.article { display: block; height: auto; }
   background: repeating-linear-gradient(135deg, var(--draft) 0 6px, var(--draft-stripe) 6px 12px);
   color: var(--draft-text);
 }
+.block.event { z-index: 1; border: 0; background: var(--accent); color: var(--on-accent); }
+.block.event.unsure { border: 2px dotted var(--accent); background: var(--bg); color: var(--text); }
+.block.event.beside { left: 40%; box-shadow: 0 0 0 2px var(--bg); }
 .block.gone { border: 1px solid var(--now); background: var(--bg); color: var(--now); }
 .block.gone span { text-decoration: line-through; }
 .block b { overflow-wrap: anywhere; }
