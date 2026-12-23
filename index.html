@@ -8,8 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="tokens.css?v=48c1b78324">
-  <link rel="stylesheet" href="styles.css?v=bb36c48865">
-  <script type="module" src="app.js?v=50ef393931"></script>
+  <link rel="stylesheet" href="styles.css?v=e76816030c">
+  <script type="module" src="app.js?v=e4b1009c56"></script>
 </head>
 <body class="signed-out">
   <section id="welcome">
@@ -82,12 +82,12 @@
       <div id="edit-when">
         <fieldset id="edit-days"><legend>Days</legend></fieldset>
         <div class="pair">
-          <label class="field">Starts <input id="edit-start" type="time"></label>
-          <label class="field">Ends <input id="edit-end" type="time"></label>
+          <label class="field"><span id="edit-start-text">Starts</span> <input id="edit-start" type="time"></label>
+          <label class="field"><span id="edit-end-text">Ends</span> <input id="edit-end" type="time"></label>
         </div>
         <div class="pair">
           <label class="field"><span id="edit-from-text">From</span> <input id="edit-from" type="date"></label>
-          <label class="field" id="edit-to-row">Until <input id="edit-to" type="date"></label>
+          <label class="field" id="edit-to-row"><span id="edit-to-text">Until</span> <input id="edit-to" type="date"></label>
         </div>
       </div>
       <p id="edit-note" role="status"></p>

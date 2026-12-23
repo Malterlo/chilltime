@@ -105,6 +105,11 @@ body.article { display: block; height: auto; }
 .block b { overflow-wrap: anywhere; }
 .now { position: absolute; inset-inline: 0; z-index: 2; border-top: 2px solid var(--now); pointer-events: none; }
 
+.trip { min-width: 0; min-height: 28px; margin: 0 1px 3px; padding: 3px 8px; overflow: hidden; border-radius: 5px; font-size: .8125rem; font-weight: 600; line-height: 1.4; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.trip.busy { border: 0; background: color-mix(in srgb, var(--c, var(--accent)) 30%, var(--bg)); color: var(--text); }
+.trip.draft { border: 2px dashed var(--draft-line); background: var(--draft); color: var(--draft-text); }
+.trip.gone { border: 1px solid var(--now); color: var(--now); text-decoration: line-through; }
+.shade { position: absolute; inset-inline: 0; background: color-mix(in srgb, var(--c, var(--accent)) 10%, transparent); pointer-events: none; }
 .block.group { border: 1px solid var(--accent); background: var(--bg); color: var(--text); padding: 1px 3px; min-height: 0; }
 .block.group.all { background: var(--busy); color: var(--busy-text); }
 
