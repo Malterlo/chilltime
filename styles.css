@@ -11,7 +11,7 @@ body {
   color: var(--text);
   font: 16px/1.45 var(--font);
 }
-button, input { font: inherit; color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
 button {
   min-height: 44px;
   padding: 0 14px;
@@ -120,7 +120,7 @@ body.article { display: block; height: auto; }
 #groups a { color: var(--accent); }
 #groups > a { display: inline-flex; align-items: center; min-height: 44px; }
 #groups > button, #groups form, .invite > button { margin: 4px 8px 4px 0; }
-#groups input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--bg); }
+#groups input, #groups textarea { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--bg); }
 #groups > label { display: block; margin-top: 24px; font-weight: 600; }
 .note { margin: 6px 0; color: var(--muted); font-size: .9375rem; }
 .hint { margin: 8px 0; padding: 10px 12px; border: 2px dashed var(--draft-line); border-radius: var(--radius); background: var(--draft); color: var(--draft-text); }
@@ -139,7 +139,8 @@ body.article { display: block; height: auto; }
 /* Messages stay in sight however far down the page the button was. */
 #groups .note[role="status"]:not(:empty) { position: sticky; top: 0; bottom: 0; z-index: 5; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); }
 #groups .who[role="status"]:not(:empty) { position: static; padding: 0; border: 0; background: none; color: var(--muted); }
-#badge { min-width: 22px; margin-left: 6px; padding: 0 6px; border-radius: 11px; background: var(--accent); color: var(--on-accent); font-size: .8125rem; font-weight: 600; line-height: 22px; text-align: center; }
+#badge, .count { min-width: 22px; margin-left: 6px; padding: 0 6px; border-radius: 11px; background: var(--accent); color: var(--on-accent); font-size: .8125rem; font-weight: 600; line-height: 22px; text-align: center; }
+.count { display: inline-block; }
 .guest #tabs { display: none; }
 #groups .button { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 0 14px; border-radius: var(--radius); text-decoration: none; }
 #groups .button.primary { color: var(--on-accent); }
@@ -148,7 +149,9 @@ body.article { display: block; height: auto; }
 .stack h2, .stack .note { margin-block: 0; }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-weight: 600; }
 .field .note { font-weight: 400; }
-#groups .field input { flex: none; width: 100%; font-weight: 400; }
+#groups .field input, #groups .field textarea { flex: none; width: 100%; font-weight: 400; }
+#groups .field textarea { padding-block: 10px; resize: vertical; }
+#groups .details { white-space: pre-line; overflow-wrap: anywhere; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .slots li { padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); overflow-wrap: anywhere; }
