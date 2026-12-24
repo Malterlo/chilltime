@@ -1,20 +1,25 @@
+/* Served from here, so the font's maker never sees who visits. Other scripts use the system font. */
+@font-face { font-family: Figtree; src: url(figtree-latin.woff2) format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 /* Every color, font and radius lives here. A new theme only replaces these. */
 :root {
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --radius: 8px;
+  --font: Figtree, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+  --round: 16px;
   --hour: 44px;
 
-  --bg: #ffffff;
-  --surface: #f5f7f6;
-  --line: #e1e6e4;
-  --text: #17211e;
-  --muted: #5a6863;
+  --bg: #faf4e8;
+  --card: #fffdf8;
+  --surface: #f1e9d8;
+  --line: #e6dcc8;
+  --text: #1d2a24;
+  --muted: #5d6359;
   --accent: #0b6b57;
   --on-accent: #ffffff;
-  --busy: #cfe5de;
+  --busy: #d9eadf;
   --busy-text: #0d3f34;
-  --draft: #fff3d6;
-  --draft-stripe: #ffe3a3;
+  --draft: #fff0c9;
+  --draft-stripe: #ffe19a;
   --draft-line: #a86400;
   --draft-text: #5c3700;
   --now: #c8322b;
@@ -31,14 +36,15 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121715;
-    --surface: #1b2220;
-    --line: #2c3633;
-    --text: #e8eeec;
-    --muted: #9fada8;
-    --accent: #6fcfb7;
+    --bg: #1a1914;
+    --card: #25241d;
+    --surface: #12110d;
+    --line: #3b392e;
+    --text: #f3eee1;
+    --muted: #b5af9f;
+    --accent: #7fd0b6;
     --on-accent: #08241d;
-    --busy: #1f4a3f;
+    --busy: #234539;
     --busy-text: #d3efe7;
     --draft: #3b2c10;
     --draft-stripe: #503b14;
@@ -47,7 +53,7 @@
     --now: #ff7a70;
 
     --theme-shade: 0%;
-    --c-green: #6fcfb7;
+    --c-green: #7fd0b6;
     --c-blue: #6ea8ff;
     --c-purple: #b68cff;
     --c-pink: #ff8ac4;

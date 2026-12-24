@@ -2,18 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="color-scheme" content="light dark">
-  <title>My week</title>
+  <title>ChillTime</title>
+  <meta name="apple-mobile-web-app-title" content="ChillTime">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="tokens.css?v=2ab616d3ef">
-  <link rel="stylesheet" href="styles.css?v=ae9f29b57a">
-  <script type="module" src="app.js?v=e69987b59b"></script>
+  <link rel="stylesheet" href="tokens.css?v=7fd6dff040">
+  <link rel="stylesheet" href="styles.css?v=84e53d6858">
+  <script type="module" src="app.js?v=33334ae902"></script>
 </head>
 <body class="signed-out">
   <section id="welcome">
-    <img src="logo.svg" alt="" width="64" height="64">
+    <p class="brand"><img src="logo.svg" alt="" width="44" height="44"> ChillTime</p>
     <p id="welcome-step" class="note" hidden>Step 1 of 2</p>
     <h1 id="welcome-title">Find a time without 50 messages</h1>
     <p id="welcome-text">Enter when you are busy once, then reuse it for every group.</p>
@@ -28,17 +29,57 @@
   </section>
 
   <nav id="tabs" aria-label="Pages">
-    <a id="tab-week" href="#/">My week</a>
-    <a id="tab-groups" href="#/groups">Groups <span id="badge" hidden></span></a>
+    <p class="brand"><img src="logo.svg" alt="" width="36" height="36"> ChillTime</p>
+    <a id="tab-home" href="#/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span> <b id="badge" role="img" hidden></b>
+    </a>
+    <a id="tab-week" href="#/week">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+      <span>Week</span>
+    </a>
+    <a id="tab-groups" href="#/groups">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.5"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5M16 5.8a3.3 3.3 0 0 1 0 6.4M18 14.6c1.9.7 3 2.2 3 4.4"/></svg>
+      <span>Groups</span>
+    </a>
+    <a id="tab-you" href="#/you">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.6-3.7 3.5-5.5 7.5-5.5s6.9 1.8 7.5 5.5"/></svg>
+      <span>You</span>
+    </a>
+  </nav>
+
+  <p id="guest-brand" class="brand"><img src="logo.svg" alt="" width="36" height="36"> ChillTime</p>
+
+  <main id="home" class="page"></main>
+  <main id="groups" class="page"></main>
+
+  <main id="you" class="page">
+    <h1>You</h1>
+    <p id="account" class="note"></p>
+    <h2>Calendars</h2>
+    <p class="note">Set up either direction once and it keeps updating by itself. It is not instant, and each direction is one-way.</p>
+    <ul class="rows">
+      <li><button id="google" type="button">Google Calendar <span id="google-state"></span></button></li>
+      <li><button id="feed-open" type="button">Show in Google Calendar <span id="feed-state"></span></button></li>
+      <li><button id="import" type="button">Import a file <span>One time, from an .ics file</span></button></li>
+    </ul>
+    <input id="file" type="file" accept=".ics,text/calendar" aria-label="Calendar file" hidden>
+    <h2>Telegram</h2>
+    <ul class="rows"><li><a href="#/telegram">Telegram <span id="telegram-state"></span></a></li></ul>
+    <h2>Account</h2>
+    <ul class="rows"><li><a href="privacy.html">Privacy <span>What is stored, and who can see it</span></a></li></ul>
+    <div class="end"><button id="sign-out" class="danger" type="button">Sign out</button></div>
+    <p id="you-note" class="note" role="status"></p>
+  </main>
+
+  <main id="my-week">
+  <header>
+    <h1 id="range"></h1>
     <div id="view" role="group" aria-label="View">
+      <button id="view-days" type="button">3 days</button>
       <button id="view-week" type="button">Week</button>
       <button id="view-month" type="button">Month</button>
     </div>
-  </nav>
-  <section id="groups" aria-label="Groups"></section>
-
-  <header>
-    <h1 id="range"></h1>
     <nav aria-label="Dates">
       <button id="prev" type="button" aria-label="Previous week">‹</button>
       <button id="today" type="button">Today</button>
@@ -46,19 +87,16 @@
     </nav>
   </header>
 
-  <main id="scroller" class="scroller" tabindex="0" aria-label="Week calendar">
+  <div id="scroller" class="scroller" tabindex="0" role="region" aria-label="Week calendar">
     <div id="heads" class="heads"></div>
     <div id="grid" class="grid"></div>
     <div id="month" hidden></div>
-  </main>
+  </div>
 
   <section id="chat" aria-label="Add busy time">
-    <div id="top">
-      <p id="account"></p>
-      <button id="sign-out" type="button">Sign out</button>
-      <button id="import" type="button">Import .ics</button>
-      <button id="google" type="button">Google Calendar</button>
-      <input id="file" type="file" accept=".ics,text/calendar" hidden>
+    <div id="chat-head" class="line">
+      <h2>Add or change time</h2>
+      <button id="chat-close" type="button" aria-label="Close the chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
     </div>
     <section id="tour" aria-labelledby="tour-title" hidden>
       <div class="line">
@@ -74,6 +112,8 @@
       <label id="all-day-row"><input id="all-day" type="checkbox"> <span id="all-day-text"></span></label>
       <label id="replace-row"><input id="replace" type="checkbox" checked> Replace my earlier import</label>
     </div>
+    <button id="peek" type="button"></button>
+    <div id="examples" role="group" aria-label="Examples"></div>
     <div id="actions" hidden>
       <button id="discard" type="button">Discard</button>
       <button id="save" type="button">Save</button>
@@ -81,14 +121,15 @@
     <form id="form">
       <label for="text" class="hidden">When are you busy?</label>
       <input id="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Gym Mon Wed 6-7pm until May 7">
-      <button id="send">Send</button>
+      <button id="send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
     </form>
   </section>
+  </main>
 
   <dialog id="calendar" aria-labelledby="calendar-title">
     <form id="calendar-form" novalidate>
       <h2 id="calendar-title">Google Calendar</h2>
-      <h3>From Google to here</h3>
+      <p>Updates about every hour, when you open the app, or when you press Update now. To change these times, use Google Calendar.</p>
       <p id="calendar-text"></p>
       <div id="calendar-setup">
         <ol>
@@ -105,8 +146,13 @@
       <button id="calendar-sync" class="primary" type="button">Update now</button>
       <button id="calendar-change" type="button">Use a different address</button>
       <button id="calendar-leave" class="danger" type="button">Disconnect</button>
-      <hr>
-      <h3>From here to Google</h3>
+      <button id="calendar-close" type="button">Close</button>
+    </form>
+  </dialog>
+
+  <dialog id="feed" aria-labelledby="feed-title">
+      <h2 id="feed-title">Show in Google Calendar</h2>
+      <p>Google decides when to check for changes, which can take several hours. To change these times, use this app.</p>
       <p id="feed-text"></p>
       <div id="feed-link" hidden>
         <label class="field">Private link <input id="feed-url" type="text" readonly></label>
@@ -120,9 +166,7 @@
       <p id="feed-note" role="status"></p>
       <button id="feed-new" type="button"></button>
       <button id="feed-off" class="danger" type="button">Turn off the link</button>
-      <hr>
-      <button id="calendar-close" type="button">Close</button>
-    </form>
+      <button id="feed-close" type="button">Close</button>
   </dialog>
 
   <dialog id="details" aria-labelledby="details-title">
