@@ -110,7 +110,7 @@ body.article { display: block; height: auto; }
 .shade { position: absolute; inset-inline: 0; background: color-mix(in srgb, var(--c, var(--accent)) 10%, transparent); pointer-events: none; }
 
 /* The strip of days. Its columns share the width of the box, 3 or 7 at a time. */
-#scroller { --gutter: 46px; container-type: inline-size; overflow: auto; overscroll-behavior: contain; }
+#scroller { grid-area: 2 / 1; --gutter: 46px; container-type: inline-size; overflow: auto; overscroll-behavior: contain; }
 #scroller:not([data-view="month"]) { scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); }
 #scroller[data-view="days"] { --count: 3; }
 #scroller[data-view="week"] { --count: 7; }
@@ -332,6 +332,12 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 .final { display: grid; gap: 4px; margin: 16px 0; padding: 20px; border-radius: var(--round); background: var(--accent); color: var(--on-accent); }
 .final b { font-size: 1.5rem; line-height: 1.2; }
 summary { min-height: 44px; margin-top: 20px; padding-top: 10px; cursor: pointer; }
+
+/* What was just saved, with Undo. It lies over the calendar, right above the chat. */
+#toast { grid-area: 2 / 1; align-self: end; justify-self: center; z-index: 5; display: flex; align-items: center; gap: 4px; max-width: calc(100% - 24px); min-height: 48px; margin-bottom: 12px; padding: 2px 4px 2px 18px; border-radius: 16px; background: var(--text); color: var(--bg); font-weight: 500; }
+#toast:empty { visibility: hidden; }
+#toast button { border: 0; background: none; font-weight: 700; text-decoration: underline; }
+#toast button:focus-visible { outline-color: currentColor; outline-offset: -4px; }
 
 /* Chat */
 #chat { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--bg); min-height: 0; }
