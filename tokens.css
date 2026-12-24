@@ -3,10 +3,11 @@
 
 /* Every color, font and radius lives here. A new theme only replaces these. */
 :root {
+  color-scheme: light;
   --font: Figtree, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius: 12px;
   --round: 16px;
-  --hour: 44px;
+  --hour: 52px;
 
   --bg: #faf4e8;
   --card: #fffdf8;
@@ -23,6 +24,7 @@
   --draft-line: #a86400;
   --draft-text: #5c3700;
   --now: #c8322b;
+  --free: #ffc83d; /* when everyone is free, as in the logo */
 
   --theme-shade: 28%; /* black mixed into a group's color, so it is readable as text */
   --c-green: #0b6b57;
@@ -34,32 +36,32 @@
   --c-yellow: #c59a00;
   --c-gray: #66737a;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1a1914;
-    --card: #25241d;
-    --surface: #12110d;
-    --line: #3b392e;
-    --text: #f3eee1;
-    --muted: #b5af9f;
-    --accent: #7fd0b6;
-    --on-accent: #08241d;
-    --busy: #234539;
-    --busy-text: #d3efe7;
-    --draft: #3b2c10;
-    --draft-stripe: #503b14;
-    --draft-line: #e5a93b;
-    --draft-text: #ffe2a8;
-    --now: #ff7a70;
+/* theme.js sets this from the choice in You, or from the device. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a1914;
+  --card: #25241d;
+  --surface: #12110d;
+  --line: #3b392e;
+  --text: #f3eee1;
+  --muted: #b5af9f;
+  --accent: #7fd0b6;
+  --on-accent: #08241d;
+  --busy: #234539;
+  --busy-text: #d3efe7;
+  --draft: #3b2c10;
+  --draft-stripe: #503b14;
+  --draft-line: #e5a93b;
+  --draft-text: #ffe2a8;
+  --now: #ff7a70;
 
-    --theme-shade: 0%;
-    --c-green: #7fd0b6;
-    --c-blue: #6ea8ff;
-    --c-purple: #b68cff;
-    --c-pink: #ff8ac4;
-    --c-red: #ff7a70;
-    --c-orange: #ff9d52;
-    --c-yellow: #ecc94b;
-    --c-gray: #a3b0b6;
-  }
+  --theme-shade: 0%;
+  --c-green: #7fd0b6;
+  --c-blue: #6ea8ff;
+  --c-purple: #b68cff;
+  --c-pink: #ff8ac4;
+  --c-red: #ff7a70;
+  --c-orange: #ff9d52;
+  --c-yellow: #ecc94b;
+  --c-gray: #a3b0b6;
 }
