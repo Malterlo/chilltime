@@ -8,8 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="tokens.css?v=2ab616d3ef">
-  <link rel="stylesheet" href="styles.css?v=c1450f05ff">
-  <script type="module" src="app.js?v=fb9af8eb57"></script>
+  <link rel="stylesheet" href="styles.css?v=ae9f29b57a">
+  <script type="module" src="app.js?v=e69987b59b"></script>
 </head>
 <body class="signed-out">
   <section id="welcome">
@@ -88,6 +88,7 @@
   <dialog id="calendar" aria-labelledby="calendar-title">
     <form id="calendar-form" novalidate>
       <h2 id="calendar-title">Google Calendar</h2>
+      <h3>From Google to here</h3>
       <p id="calendar-text"></p>
       <div id="calendar-setup">
         <ol>
@@ -104,6 +105,22 @@
       <button id="calendar-sync" class="primary" type="button">Update now</button>
       <button id="calendar-change" type="button">Use a different address</button>
       <button id="calendar-leave" class="danger" type="button">Disconnect</button>
+      <hr>
+      <h3>From here to Google</h3>
+      <p id="feed-text"></p>
+      <div id="feed-link" hidden>
+        <label class="field">Private link <input id="feed-url" type="text" readonly></label>
+        <button id="feed-copy" class="primary" type="button">Copy link</button>
+        <ol>
+          <li>On a computer, open <a href="https://calendar.google.com/calendar/r/settings/addbyurl" target="_blank" rel="noopener noreferrer">Add calendar from URL</a>.</li>
+          <li>Paste the link and press <b>Add calendar</b>.</li>
+        </ol>
+        <p class="note">This link is shown only now. Anyone who has it can see your schedule with its names, so do not share it.</p>
+      </div>
+      <p id="feed-note" role="status"></p>
+      <button id="feed-new" type="button"></button>
+      <button id="feed-off" class="danger" type="button">Turn off the link</button>
+      <hr>
       <button id="calendar-close" type="button">Close</button>
     </form>
   </dialog>
