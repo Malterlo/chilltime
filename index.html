@@ -8,8 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="tokens.css?v=2ab616d3ef">
-  <link rel="stylesheet" href="styles.css?v=189d115985">
-  <script type="module" src="app.js?v=8c1a001bda"></script>
+  <link rel="stylesheet" href="styles.css?v=d4c3fb8c1f">
+  <script type="module" src="app.js?v=814a39d3ce"></script>
 </head>
 <body class="signed-out">
   <section id="welcome">
@@ -30,12 +30,16 @@
   <nav id="tabs" aria-label="Pages">
     <a id="tab-week" href="#/">My week</a>
     <a id="tab-groups" href="#/groups">Groups <span id="badge" hidden></span></a>
+    <div id="view" role="group" aria-label="View">
+      <button id="view-week" type="button">Week</button>
+      <button id="view-month" type="button">Month</button>
+    </div>
   </nav>
   <section id="groups" aria-label="Groups"></section>
 
   <header>
     <h1 id="range"></h1>
-    <nav aria-label="Week">
+    <nav aria-label="Dates">
       <button id="prev" type="button" aria-label="Previous week">‹</button>
       <button id="today" type="button">Today</button>
       <button id="next" type="button" aria-label="Next week">›</button>
@@ -45,6 +49,7 @@
   <main id="scroller" class="scroller" tabindex="0" aria-label="Week calendar">
     <div id="heads" class="heads"></div>
     <div id="grid" class="grid"></div>
+    <div id="month" hidden></div>
   </main>
 
   <section id="chat" aria-label="Add busy time">
