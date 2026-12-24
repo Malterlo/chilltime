@@ -235,3 +235,6 @@ dialog button { display: block; width: 100%; margin-top: 8px; }
   #chat { grid-area: 2 / 2 / 4 / 3; padding: 16px; border-left: 1px solid var(--line); }
   #log { flex: 1; max-height: none; }
 }
+
+/* Shown on the welcome page when it is open inside Telegram. */
+#in-telegram { margin-bottom: 24px; }

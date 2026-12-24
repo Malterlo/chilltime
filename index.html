@@ -8,14 +8,20 @@
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="tokens.css?v=2ab616d3ef">
-  <link rel="stylesheet" href="styles.css?v=fda23ce507">
-  <script type="module" src="app.js?v=51d237f094"></script>
+  <link rel="stylesheet" href="styles.css?v=189d115985">
+  <script type="module" src="app.js?v=13462603c9"></script>
 </head>
 <body class="signed-out">
   <section id="welcome">
     <img src="logo.svg" alt="" width="64" height="64">
-    <h1>Find a time without 50 messages</h1>
-    <p>Enter when you are busy once, then reuse it for every group.</p>
+    <p id="welcome-step" class="note" hidden>Step 1 of 2</p>
+    <h1 id="welcome-title">Find a time without 50 messages</h1>
+    <p id="welcome-text">Enter when you are busy once, then reuse it for every group.</p>
+    <div id="in-telegram" hidden>
+      <p><b>Open this page in your browser first.</b> Google may refuse to sign you in inside Telegram.</p>
+      <p>Use the menu (⋮ or ⋯) and choose to open it in your browser, or copy the link and paste it there.</p>
+      <button id="copy-page" type="button">Copy link</button>
+    </div>
     <button id="sign-in" type="button" hidden>Sign in with Google</button>
     <p id="welcome-note" role="status">Loading…</p>
     <a href="privacy.html">Privacy</a>
