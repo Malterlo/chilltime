@@ -8,8 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="tokens.css?v=2ab616d3ef">
-  <link rel="stylesheet" href="styles.css?v=90c118a8c2">
-  <script type="module" src="app.js?v=2acb6b6ad4"></script>
+  <link rel="stylesheet" href="styles.css?v=c1450f05ff">
+  <script type="module" src="app.js?v=fb9af8eb57"></script>
 </head>
 <body class="signed-out">
   <section id="welcome">
@@ -57,6 +57,7 @@
       <p id="account"></p>
       <button id="sign-out" type="button">Sign out</button>
       <button id="import" type="button">Import .ics</button>
+      <button id="google" type="button">Google Calendar</button>
       <input id="file" type="file" accept=".ics,text/calendar" hidden>
     </div>
     <section id="tour" aria-labelledby="tour-title" hidden>
@@ -83,6 +84,29 @@
       <button id="send">Send</button>
     </form>
   </section>
+
+  <dialog id="calendar" aria-labelledby="calendar-title">
+    <form id="calendar-form" novalidate>
+      <h2 id="calendar-title">Google Calendar</h2>
+      <p id="calendar-text"></p>
+      <div id="calendar-setup">
+        <ol>
+          <li>On a computer, open <a href="https://calendar.google.com/calendar/r/settings" target="_blank" rel="noopener noreferrer">Google Calendar settings</a>.</li>
+          <li>On the left, click your calendar's name, then <b>Integrate calendar</b>.</li>
+          <li>Copy the <b>Secret address in iCal format</b> and paste it here.</li>
+        </ol>
+        <label class="field">Secret address <input id="calendar-link" type="url" maxlength="1000" autocomplete="off" spellcheck="false" placeholder="https://calendar.google.com/calendar/ical/…"></label>
+        <label class="check"><input id="calendar-all-day" type="checkbox"> Count all-day events as busy</label>
+        <p class="note">Anyone with that address can read your calendar, so it is stored encrypted and never shown again. Your groups only see when you are busy.</p>
+      </div>
+      <p id="calendar-note" role="status"></p>
+      <button id="calendar-connect" class="primary">Connect</button>
+      <button id="calendar-sync" class="primary" type="button">Update now</button>
+      <button id="calendar-change" type="button">Use a different address</button>
+      <button id="calendar-leave" class="danger" type="button">Disconnect</button>
+      <button id="calendar-close" type="button">Close</button>
+    </form>
+  </dialog>
 
   <dialog id="details" aria-labelledby="details-title">
     <form id="edit" novalidate>

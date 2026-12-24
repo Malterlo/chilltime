@@ -212,8 +212,9 @@ summary { min-height: 44px; margin-top: 20px; padding-top: 10px; cursor: pointer
 
 /* Chat */
 #chat { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--surface); min-height: 0; }
-#top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 #top button { flex: none; }
+#top #account { flex: 1 1 100%; }
 #options { display: flex; flex-direction: column; }
 #options label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 #options input { width: 20px; height: 20px; accent-color: var(--accent); }
@@ -234,7 +235,16 @@ dialog h2 { margin: 0; font-size: 1.125rem; }
 dialog p { margin: 4px 0 16px; color: var(--muted); }
 dialog button { display: block; width: 100%; margin-top: 8px; }
 #details { max-height: calc(100dvh - 24px); width: min(380px, calc(100vw - 24px)); }
-#edit { display: block; }
+#edit, #calendar-form { display: block; }
+#calendar { max-height: calc(100dvh - 24px); width: min(420px, calc(100vw - 24px)); }
+#calendar ol { margin: 0 0 12px; padding-left: 22px; }
+#calendar li { margin: 6px 0; }
+#calendar .field input { width: 100%; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--bg); font-weight: 400; }
+#calendar .check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 4px; }
+#calendar .check input { width: 20px; height: 20px; accent-color: var(--accent); }
+#calendar .note { margin: 4px 0 12px; }
+#calendar-note { margin: 10px 0 0; }
+#calendar-note:empty { display: none; }
 #edit > p { margin: 4px 0 12px; }
 #edit #edit-note { margin: 10px 0 0; color: var(--now); }
 #edit .field input { width: 100%; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--bg); font-weight: 400; }
