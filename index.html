@@ -11,8 +11,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <script src="theme.js?v=fa2f32b706"></script>
   <link rel="stylesheet" href="tokens.css?v=f0a7ecc31c">
-  <link rel="stylesheet" href="styles.css?v=ad74e7733f">
-  <script type="module" src="app.js?v=0a2b632ea6"></script>
+  <link rel="stylesheet" href="styles.css?v=88f7ece83a">
+  <script type="module" src="app.js?v=9f7154b821"></script>
 </head>
 <body class="signed-out">
   <section id="welcome">
@@ -44,7 +44,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>
       <span>Home</span> <b id="badge" role="img" hidden></b>
     </a>
-    <a id="tab-week" href="#/week">
+    <a id="tab-calendar" href="#/calendar">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
       <span>Calendar</span>
     </a>
@@ -52,7 +52,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.5"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5M16 5.8a3.3 3.3 0 0 1 0 6.4M18 14.6c1.9.7 3 2.2 3 4.4"/></svg>
       <span>Groups</span>
     </a>
-    <a id="tab-you" href="#/you">
+    <a id="tab-settings" href="#/settings">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 5.5L10.6 2.9L13.4 2.9L13.7 5.5L15.4 6.2L17.4 4.6L19.4 6.6L17.8 8.6L18.5 10.3L21.1 10.6L21.1 13.4L18.5 13.7L17.8 15.4L19.4 17.4L17.4 19.4L15.4 17.8L13.7 18.5L13.4 21.1L10.6 21.1L10.3 18.5L8.6 17.8L6.6 19.4L4.6 17.4L6.2 15.4L5.5 13.7L2.9 13.4L2.9 10.6L5.5 10.3L6.2 8.6L4.6 6.6L6.6 4.6L8.6 6.2z"/><circle cx="12" cy="12" r="3"/></svg>
       <span>Settings</span>
     </a>
@@ -67,7 +67,7 @@
   <main id="home" class="page"></main>
   <main id="groups" class="page"></main>
 
-  <main id="you" class="page">
+  <main id="settings" class="page">
     <h1>Settings</h1>
     <p id="account" class="note"></p>
     <h2>Calendars</h2>
@@ -92,10 +92,10 @@
     <h2>Account</h2>
     <ul class="rows"><li><a href="privacy.html"><i class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2zM8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span class="grow"><b>Privacy</b> <span>What is stored, and who can see it</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></a></li></ul>
     <div class="end"><button id="sign-out" class="danger" type="button">Sign out</button></div>
-    <p id="you-note" class="note" role="status"></p>
+    <p id="settings-note" class="note" role="status"></p>
   </main>
 
-  <main id="my-week">
+  <main id="calendar-page">
   <header>
     <h1 id="range"></h1>
     <nav aria-label="Dates">
@@ -103,11 +103,6 @@
       <button id="today" type="button">Today</button>
       <button id="next" class="square" type="button" aria-label="Next week"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
     </nav>
-    <div id="view" class="segments" role="group" aria-label="View">
-      <button id="view-days" type="button">3 days</button>
-      <button id="view-week" type="button">Week</button>
-      <button id="view-month" type="button">Month</button>
-    </div>
   </header>
 
   <div id="scroller" class="scroller" tabindex="0" role="region" aria-label="Week calendar">
@@ -118,7 +113,16 @@
 
   <div id="toast" role="status"></div>
 
+  <div id="view" class="segments" role="group" aria-label="View">
+    <button id="view-days" type="button">3 days</button>
+    <button id="view-week" type="button">Week</button>
+    <button id="view-month" type="button">Month</button>
+  </div>
+
+  <button id="chat-open" class="primary" type="button" aria-label="Add time" title="Add time"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+
   <section id="chat" aria-label="Add busy time">
+    <div id="chat-edge" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Chat width" aria-valuemin="280" aria-valuemax="640" title="Drag to resize. Double-click to reset."></div>
     <div id="chat-head" class="line">
       <h2>Add or change time</h2>
       <button id="chat-close" type="button" aria-label="Close the chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
