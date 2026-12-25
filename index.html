@@ -8,10 +8,11 @@
   <meta name="apple-mobile-web-app-title" content="ChillTime">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <script src="theme.js?v=3caae1a97d"></script>
   <link rel="stylesheet" href="tokens.css?v=e5a7341609">
-  <link rel="stylesheet" href="styles.css?v=4df6eeacbb">
-  <script type="module" src="app.js?v=62e2ff6635"></script>
+  <link rel="stylesheet" href="styles.css?v=7c313c3404">
+  <script type="module" src="app.js?v=54b3a5857b"></script>
 </head>
 <body class="signed-out">
   <section id="welcome">
@@ -138,6 +139,22 @@
     </form>
   </section>
   </main>
+
+  <dialog id="install" aria-labelledby="install-title">
+    <h2 id="install-title">Put ChillTime on your phone</h2>
+    <p>It opens from your home screen like any other app.</p>
+    <ol id="install-ios" hidden>
+      <li>Tap <b>Share</b>, the square with an arrow. If you do not see it, tap <b>⋯</b> first.</li>
+      <li>Choose <b>Add to Home Screen</b>.</li>
+      <li>Open ChillTime from there. You may need to sign in once more.</li>
+    </ol>
+    <ol id="install-menu" hidden>
+      <li>Open the browser menu (<b>⋮</b>).</li>
+      <li>Choose <b>Add app to Home screen</b> or <b>Install</b>.</li>
+    </ol>
+    <button id="install-yes" class="primary" type="button">Install</button>
+    <button id="install-no" type="button">Not now</button>
+  </dialog>
 
   <dialog id="calendar" aria-labelledby="calendar-title">
     <form id="calendar-form" novalidate>

@@ -32,7 +32,7 @@ nav { display: flex; gap: 4px; flex: none; }
 
 /* Signed out: only the welcome shows */
 #welcome { display: none; }
-.signed-out > :not(#welcome) { display: none !important; } /* whatever page was open */
+.signed-out > :not(#welcome, #install) { display: none !important; } /* whatever page was open */
 body.signed-out { display: grid; }
 .signed-out #welcome { display: block; align-self: center; justify-self: center; width: min(100%, 420px); padding: 24px; }
 #welcome h1 { font-size: 2.25rem; line-height: 1.15; text-wrap: balance; }
@@ -235,6 +235,7 @@ svg { flex: none; }
 .today .free time { padding-top: 3px; }
 .today .free p { margin: 0; padding: 3px 14px; color: var(--muted); font-size: .875rem; }
 .today .past button { opacity: .65; }
+.page .month { position: sticky; top: -20px; z-index: 1; margin: 0; padding: 10px 0 8px; background: var(--bg); color: var(--muted); font-size: .9375rem; }
 .empty { display: grid; justify-items: start; gap: 12px; padding: 20px 16px; border: 2px dashed var(--line); border-radius: var(--round); }
 .empty p { margin: 0; }
 
@@ -426,8 +427,12 @@ dialog button { display: block; width: 100%; margin-top: 8px; }
   /* Centered in what the menu leaves: half the window, less half the menu, less half the page. */
   .page { padding: 36px max(40px, 50% - 116px - 340px) 56px; }
   .page:has(> .cols) { padding-inline: max(40px, 50% - 116px - 480px); }
+  .page .month { top: -36px; } /* past the page's own padding */
   .guest .page { padding-inline: max(40px, 50% - 340px); }
   .cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 36px; align-items: start; margin-top: 28px; }
+  .cols:has(> .later) { grid-template-rows: auto 1fr; row-gap: 28px; }
+  .cols:has(> .later) > :nth-child(2) { grid-area: 1 / 2 / span 2; }
+  .later { grid-area: 2 / 1; }
   dialog { width: 480px; margin: auto; padding: 24px; border-radius: 24px; }
   .cols > .col > :first-child, .cols > .col > .line:first-child h2 { margin-top: 0; }
   #side { display: grid; margin-top: 20px; }
