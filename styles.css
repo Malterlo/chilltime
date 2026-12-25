@@ -111,7 +111,9 @@ body.article { display: block; height: auto; }
 
 /* The strip of days. Its columns share the width of the box, 3 or 7 at a time. */
 #scroller { grid-area: 2 / 1; --gutter: 46px; container-type: inline-size; overflow: auto; overscroll-behavior: contain; }
-#scroller:not([data-view="month"]) { scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); }
+#scroller { scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); }
+#scroller[data-view="month"] { scroll-padding-left: 0; }
+#scroller.gliding { scroll-snap-type: none; } /* trackpad.js moves it */
 #scroller[data-view="days"] { --count: 3; }
 #scroller[data-view="week"] { --count: 7; }
 #heads, #grid { width: max-content; grid-template-columns: var(--gutter) repeat(var(--days, 7), calc((100cqw - var(--gutter)) / var(--count, 7))); }
@@ -125,7 +127,8 @@ body.article { display: block; height: auto; }
 [data-view="days"] .block { inset-inline: 2px; padding: 4px 7px; border-radius: 8px; font-size: .8125rem; }
 
 /* Month */
-#month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); min-height: 100%; }
+#month { display: flex; width: max-content; min-height: 100%; }
+.month-page { display: grid; flex: none; grid-template-columns: repeat(7, minmax(0, 1fr)); width: 100cqw; scroll-snap-align: start; scroll-snap-stop: always; } /* one swipe, one month */
 #month .head { position: sticky; top: 0; z-index: 1; background: var(--card); border-bottom: 1px solid var(--line); }
 .cell { display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; min-width: 0; padding: 3px 2px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; text-align: left; font-size: .6875rem; line-height: 1.3; }
 .cell:not(:nth-child(7n + 1)) { border-left: 1px solid var(--line); }
@@ -359,6 +362,7 @@ summary { min-height: 44px; margin-top: 20px; padding-top: 10px; cursor: pointer
 @media (max-width: 899px) {
   #chat:not(.open) :is(#chat-head, #log) { display: none; }
   #scroller, #log { scrollbar-width: none; }
+  @media (pointer: coarse) { #prev, #next { display: none; } } /* fingers swipe */
   /* Seven days on a phone: names only, on one line. */
   [data-view="week"] .block { padding: 3px; font-size: .625rem; }
   [data-view="week"] .block b { overflow-wrap: normal; white-space: nowrap; }
