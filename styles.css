@@ -363,6 +363,9 @@ summary { min-height: 44px; margin-top: 20px; padding-top: 10px; cursor: pointer
   #chat:not(.open) :is(#chat-head, #log) { display: none; }
   #scroller, #log { scrollbar-width: none; }
   @media (pointer: coarse) { #prev, #next { display: none; } } /* fingers swipe */
+  /* A page's main button, in reach of a thumb: just above the tabs, which are 65px tall. */
+  .page .dock { position: fixed; right: 16px; bottom: 77px; left: 16px; z-index: 4; justify-content: center; min-height: 52px; border-radius: 16px; box-shadow: 0 4px 16px #0003; text-align: center; }
+  .page:has(.dock) { padding-bottom: 92px; }
   /* Seven days on a phone: names only, on one line. */
   [data-view="week"] .block { padding: 3px; font-size: .625rem; }
   [data-view="week"] .block b { overflow-wrap: normal; white-space: nowrap; }
