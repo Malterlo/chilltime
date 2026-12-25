@@ -9,6 +9,10 @@
   const apply = () => {
     const choice = get()
     document.documentElement.dataset.theme = choice === 'system' ? (dark.matches ? 'dark' : 'light') : choice
+    // The bar around an installed app, or the top of the browser on phones.
+    let bar = document.querySelector('meta[name="theme-color"]')
+    if (!bar) document.head.append(bar = Object.assign(document.createElement('meta'), { name: 'theme-color' }))
+    bar.content = document.documentElement.dataset.theme === 'dark' ? '#1a1914' : '#faf4e8' // --bg
     for (const b of document.querySelectorAll('#theme button')) b.setAttribute('aria-pressed', b.value === choice)
   }
   apply()

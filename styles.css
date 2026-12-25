@@ -116,7 +116,7 @@ body.article { display: block; height: auto; }
 #scroller.gliding { scroll-snap-type: none; } /* trackpad.js moves it */
 #scroller[data-view="days"] { --count: 3; }
 #scroller[data-view="week"] { --count: 7; }
-#heads, #grid { width: max-content; grid-template-columns: var(--gutter) repeat(var(--days, 7), calc((100cqw - var(--gutter)) / var(--count, 7))); }
+#heads, #grid { width: max-content; grid-template-columns: var(--gutter) repeat(var(--days, 7), calc((var(--wide, 100cqw) - var(--gutter)) / var(--count, 7))); }
 #heads { min-width: 100%; z-index: 4; }
 [data-view="days"] .head, [data-view="week"] .head.monday { scroll-snap-align: start; }
 .corner { position: sticky; left: 0; z-index: 1; grid-row: 1 / span 9; background: var(--card); }
@@ -128,7 +128,7 @@ body.article { display: block; height: auto; }
 
 /* Month */
 #month { display: flex; width: max-content; min-height: 100%; }
-.month-page { display: grid; flex: none; grid-template-columns: repeat(7, minmax(0, 1fr)); width: 100cqw; scroll-snap-align: start; scroll-snap-stop: always; } /* one swipe, one month */
+.month-page { display: grid; flex: none; grid-template-columns: repeat(7, minmax(0, 1fr)); width: var(--wide, 100cqw); scroll-snap-align: start; scroll-snap-stop: always; } /* one swipe, one month */
 #month .head { position: sticky; top: 0; z-index: 1; background: var(--card); border-bottom: 1px solid var(--line); }
 .cell { display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; min-width: 0; padding: 3px 2px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; text-align: left; font-size: .6875rem; line-height: 1.3; }
 .cell:not(:nth-child(7n + 1)) { border-left: 1px solid var(--line); }
@@ -155,7 +155,7 @@ body.article { display: block; height: auto; }
 /* Tabs and groups */
 .segments { display: flex; padding: 3px; border-radius: var(--radius); background: var(--surface); }
 #view { order: 1; width: 100%; }
-.segments button { flex: 1; min-height: 38px; border: 0; background: none; border-radius: 9px; color: var(--muted); font-size: .9375rem; }
+.segments button { flex: 1; min-height: 42px; border: 0; background: none; border-radius: 9px; color: var(--muted); font-size: .9375rem; }
 .segments [aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 3px #0002; font-weight: 600; }
 
 #tabs { flex: none; gap: 0; padding: 6px 8px; border-top: 1px solid var(--line); background: var(--card); }
@@ -305,7 +305,7 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 .day-body .line p { font-size: 1rem; }
 .page .button { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 0 14px; border-radius: var(--radius); text-decoration: none; }
 .page .button.primary { color: var(--on-accent); }
-.page select { min-height: 44px; padding: 0 8px; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--card); color: inherit; font: inherit; }
+.page select { min-height: 48px; padding: 0 10px; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--card); color: inherit; font: inherit; }
 .page :is(form, div).stack { display: flex; flex-direction: column; align-items: stretch; gap: 14px; margin-right: 0; }
 .stack h2, .stack .note { margin-block: 0; }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-weight: 600; }
@@ -337,6 +337,20 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 .final { display: grid; gap: 4px; margin: 16px 0; padding: 20px; border-radius: var(--round); background: var(--accent); color: var(--on-accent); }
 .final b { font-size: 1.5rem; line-height: 1.2; }
 summary { min-height: 44px; margin-top: 20px; padding-top: 10px; cursor: pointer; }
+h1 + form.stack { margin-top: 20px; }
+.page form.stack > details { padding: 0 16px; border: 1px solid var(--line); border-radius: var(--round); background: var(--card); }
+.page form.stack > details[open] { padding-bottom: 16px; }
+form.stack > details > summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; margin: 0; padding: 0; font-weight: 600; list-style: none; }
+form.stack > details > summary::-webkit-details-marker { display: none; }
+form.stack > details > summary::after { content: ""; width: 9px; height: 9px; margin: -4px 4px 0 0; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; }
+form.stack > details[open] > summary::after { margin-top: 6px; rotate: 225deg; }
+
+/* While a list loads */
+.loading { display: grid; gap: 10px; margin-top: 4px; }
+.loading i { height: 64px; border-radius: var(--round); background: var(--surface); }
+.loading i:nth-of-type(2) { opacity: .7; }
+.loading i:nth-of-type(3) { opacity: .4; }
+#today.away { border-color: var(--accent); color: var(--accent); }
 
 /* What was just saved, with Undo. It lies over the calendar, right above the chat. */
 #toast { grid-area: 2 / 1; align-self: end; justify-self: center; z-index: 5; display: flex; align-items: center; gap: 4px; max-width: calc(100% - 24px); min-height: 48px; margin-bottom: 12px; padding: 2px 4px 2px 18px; border-radius: 16px; background: var(--text); color: var(--bg); font-weight: 500; }
@@ -356,15 +370,13 @@ summary { min-height: 44px; margin-top: 20px; padding-top: 10px; cursor: pointer
 .msg.me { align-self: flex-end; border-radius: 16px 16px 5px 16px; border-color: transparent; background: var(--accent); color: var(--on-accent); }
 #peek { min-height: 44px; padding: 8px 14px; border-radius: 16px 16px 16px 5px; font-size: .9375rem; line-height: 1.35; text-align: left; white-space: pre-line; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 #peek:empty { display: none; }
-#examples { display: flex; gap: 8px; margin-inline: -12px; padding: 2px 12px; overflow-x: auto; scrollbar-width: none; }
-#examples button { flex: none; max-width: 260px; min-height: 40px; overflow: hidden; border-radius: 20px; font-size: .875rem; text-overflow: ellipsis; white-space: nowrap; }
 #send { display: grid; place-items: center; flex: none; width: 48px; border-radius: 14px; padding: 0; }
 @media (max-width: 899px) {
   #chat:not(.open) :is(#chat-head, #log) { display: none; }
   #scroller, #log { scrollbar-width: none; }
   @media (pointer: coarse) { #prev, #next { display: none; } } /* fingers swipe */
-  /* A page's main button, in reach of a thumb: just above the tabs, which are 65px tall. */
-  .page .dock { position: fixed; right: 16px; bottom: 77px; left: 16px; z-index: 4; justify-content: center; min-height: 52px; border-radius: 16px; box-shadow: 0 4px 16px #0003; text-align: center; }
+  /* A page's main button floats in reach of a thumb: just above the tabs, which are 65px tall. */
+  .page .dock { position: fixed; right: 16px; bottom: 77px; z-index: 4; min-height: 48px; padding: 0 18px; border-radius: 24px; box-shadow: 0 4px 16px #0003; }
   .page:has(.dock) { padding-bottom: 92px; }
   /* Seven days on a phone: names only, on one line. */
   [data-view="week"] .block { padding: 3px; font-size: .625rem; }
@@ -386,6 +398,22 @@ form { display: flex; gap: 8px; }
 /* A sheet from the bottom on phones, a box in the middle on wide screens. */
 dialog { width: 100%; max-width: none; max-height: 88dvh; margin: auto auto 0; padding: 20px 16px 24px; border: 0; border-radius: 24px 24px 0 0; overflow-y: auto; background: var(--bg); color: var(--text); }
 dialog::backdrop { background: #0007; }
+/* Everything that can be pressed answers the finger or the pointer. */
+@media (hover: hover) {
+  button:not(:disabled, .block, .primary, .cell, #save, #send, [aria-pressed="true"]):hover { border-color: var(--muted); }
+  :is(#save, #send, .primary):not(:disabled):hover { filter: brightness(1.08); }
+  .cell:hover { background: var(--surface); }
+}
+.rows .go:active, .cell:active { background: var(--surface); }
+@media (prefers-reduced-motion: no-preference) {
+  button, .button { transition: scale .12s, border-color .12s, background-color .12s, filter .12s; }
+  :is(button:not(:disabled, .block, .cell, .trip), .button):active { scale: .96; }
+  /* Only the opacity, because a moving page would carry its docked button along. */
+  .page { animation: appear .18s ease-out; }
+  @keyframes appear { from { opacity: 0; } }
+  .loading i { animation: wait 1.2s ease-in-out infinite alternate; }
+  @keyframes wait { to { opacity: .3; } }
+}
 @media (prefers-reduced-motion: no-preference) { dialog[open] { animation: up .2s ease-out; } @keyframes up { from { transform: translateY(24px); } } }
 dialog a { color: var(--accent); }
 dialog h2 { margin: 0; font-size: 1.25rem; font-weight: 800; }
@@ -461,7 +489,6 @@ dialog button { display: block; width: 100%; margin-top: 8px; }
   #chat { grid-area: 1 / 2 / 3 / 3; padding: 20px 16px; border-top: 0; border-left: 1px solid var(--line); }
   #log { flex: 1; max-height: none; }
   #chat-close, #peek, #view-days { display: none; }
-  #examples { flex-wrap: wrap; }
   #scroller { scrollbar-width: thin; }
 }
 
