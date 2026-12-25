@@ -8,13 +8,13 @@
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <script src="theme.js?v=fa2f32b706"></script>
   <link rel="stylesheet" href="tokens.css?v=e5a7341609">
-  <link rel="stylesheet" href="styles.css?v=3fc2c3521c">
+  <link rel="stylesheet" href="styles.css?v=ad74e7733f">
 </head>
 <body class="article">
   <main>
     <a href="./">‹ Back to ChillTime</a>
     <h1>Privacy</h1>
-    <p class="note">Last updated December 24, 2026</p>
+    <p class="note">Last updated December 25, 2026</p>
     <p>ChillTime helps groups find a time to meet. It is a small personal project. It has no ads and no tracking, and your data is not sold.</p>
 
     <h2>What is stored</h2>
@@ -24,6 +24,7 @@
       <li><b>Groups and events:</b> groups you join, events and their details, invitations, votes and whether you are coming.</li>
       <li><b>If you connect Telegram:</b> your Telegram account number, linked to your account here, and the group chat you connected from.</li>
       <li><b>If you connect Google Calendar:</b> its secret address, encrypted, and the busy times found in it. Your calendar is read about every hour. Titles, places and people in it are thrown away each time.</li>
+      <li><b>If you turn on notifications:</b> the address your browser gives that device for them, its time zone, and for 30 days which ones were sent.</li>
       <li><b>If you vote as a guest:</b> the name you type and your votes.</li>
     </ul>
     <p>What you type in the chat, and any calendar file you import, is sent to our server to be read. Neither is kept. Only the busy times you save are, and event titles, places and people in imported files are thrown away.</p>
@@ -33,6 +34,7 @@
       <li><b>People in your groups</b> see your name, when you are busy (including events you said yes to in other groups, without their names), your votes and your answers. The app never shows them your email or the names of your busy times.</li>
       <li><b>If you connect Telegram,</b> the bot can tell that Telegram group your name and when you are free or busy, also people there who do not use this app. It never says there what you are doing. In the morning it sends you a private Telegram message with your own events that day and their names, unless you turn that off with <b>/reminders</b>.</li>
       <li><b>If you make a private link for Google Calendar,</b> anyone who has that link sees your schedule and group events with their names. Google reads it when you add it there. You can turn it off at any time.</li>
+      <li><b>If you turn on notifications,</b> they show the names of events and groups, also on a locked screen. They pass through your browser's maker, such as Google, Apple or Mozilla, encrypted so it cannot read them.</li>
       <li><b>Anyone with a guest link</b> sees that event, its details, its times and the vote totals. They do not see schedules or the member list.</li>
       <li><b>The person who runs this app</b> can reach the database to keep it working, so please do not put secrets in the names of your busy times.</li>
     </ul>
@@ -47,6 +49,7 @@
       <li>Leave a group to remove your votes in it. If you own a group, deleting it also deletes its events and votes.</li>
       <li>Press <b>Google Calendar</b>, then <b>Disconnect</b>, to delete its address and every time that came from it. You can also reset the address in Google Calendar's settings, so the old one stops working.</li>
       <li>Disconnect Telegram on its page here, or with <b>/schedule</b> in the bot, to remove that link and leave the bot's group.</li>
+      <li>Turn off <b>Notifications</b> in You, or sign out, to delete that device's address.</li>
       <li>To delete your whole account or a guest vote, or to ask a question, <a href="https://github.com/Malterlo/chilltime/issues">open a request on GitHub</a>. Requests there are public, so do not include private details.</li>
     </ul>
     <p>Otherwise, data is kept until you delete it or the app shuts down. If this page changes in a way that matters, the date above changes too.</p>

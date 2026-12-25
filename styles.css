@@ -378,6 +378,13 @@ form.stack > details[open] > summary::after { margin-top: 6px; rotate: 225deg; }
   /* A page's main button floats in reach of a thumb: just above the tabs, which are 65px tall. */
   .page .dock { position: fixed; right: 16px; bottom: 77px; z-index: 4; min-height: 48px; padding: 0 18px; border-radius: 24px; box-shadow: 0 4px 16px #0003; }
   .page:has(.dock) { padding-bottom: 92px; }
+  /* Installed, the page starts right under the clock. The strip there has the page's color, see theme.js. */
+  @media (display-mode: standalone) {
+    .page { padding-top: 8px; }
+    .page .month { top: -8px; }
+    #my-week header { padding-top: 2px; }
+    .guest #guest-brand { padding-top: 4px; }
+  }
   /* Seven days on a phone: names only, on one line. */
   [data-view="week"] .block { padding: 3px; font-size: .625rem; }
   [data-view="week"] .block b { overflow-wrap: normal; white-space: nowrap; }

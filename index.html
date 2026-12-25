@@ -11,8 +11,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <script src="theme.js?v=fa2f32b706"></script>
   <link rel="stylesheet" href="tokens.css?v=e5a7341609">
-  <link rel="stylesheet" href="styles.css?v=3fc2c3521c">
-  <script type="module" src="app.js?v=331f4b39ab"></script>
+  <link rel="stylesheet" href="styles.css?v=ad74e7733f">
+  <script type="module" src="app.js?v=51ae3da979"></script>
 </head>
 <body class="signed-out">
   <section id="welcome">
@@ -78,6 +78,8 @@
     </ul>
     <p class="note">Set up either direction once and it keeps updating by itself. It is not instant, and each direction is one-way.</p>
     <input id="file" type="file" accept=".ics,text/calendar" aria-label="Calendar file" hidden>
+    <h2>Notifications</h2>
+    <ul class="rows"><li><button id="push" type="button"><i class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7zM10 20h4"/></svg></i><span class="grow"><b>Notifications</b> <span id="push-state"></span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></li></ul>
     <h2>Telegram</h2>
     <ul class="rows"><li><a href="#/telegram"><i class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L3 11l6 2 2 6 3-4 4 3z"/></svg></i><span class="grow"><b>Telegram</b> <span id="telegram-state"></span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></a></li></ul>
     <h2 id="theme-title">Theme</h2>
