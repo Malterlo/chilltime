@@ -36,7 +36,7 @@
   --c-yellow: #c59a00;
   --c-gray: #66737a;
 }
-/* theme.js sets this from the choice in You, or from the device. */
+/* theme.js sets this from the choice in Settings, or from the device. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #1a1914;
