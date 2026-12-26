@@ -25,9 +25,9 @@
   --draft-text: #5c3700;
   --now: #c8322b;
   --free: #ffc83d; /* the free time on the welcome page, as in the logo */
-  /* On a group's page: when everyone is free, and when someone is busy. */
-  --all-free: #35a566;
-  --taken: #ffc83d;
+  /* On a group's page: when everyone is free, a lighter --accent, and when someone is busy, a softer --free. */
+  --all-free: #2b9079;
+  --taken: #f6c453;
 
   --theme-shade: 28%; /* black mixed into a group's color, so it is readable as text */
   /* A filled event or group: this much of its color, mixed into a quiet base, under this text. */
@@ -47,35 +47,35 @@
 /* theme.js sets this from the choice in Settings, or from the device. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #1a1914;
-  --card: #25241d;
-  --surface: #12110d;
-  --line: #3b392e;
+  --bg: #24231c;
+  --card: #323027;
+  --surface: #1a1913;
+  --line: #4d4a3b;
   --text: #f3eee1;
-  --muted: #b5af9f;
-  --accent: #7fd0b6;
+  --muted: #c3bdac;
+  --accent: #6fe3c0;
   --on-accent: #08241d;
-  --busy: #234539;
+  --busy: #2a5c4b;
   --busy-text: #d3efe7;
-  --draft: #3b2c10;
-  --draft-stripe: #503b14;
-  --draft-line: #e5a93b;
+  --draft: #4a3712;
+  --draft-stripe: #614819;
+  --draft-line: #f5b843;
   --draft-text: #ffe2a8;
-  --now: #ff7a70;
-  --all-free: #3f9d68;
-  --taken: #dba92f;
+  --now: #ff857b;
+  --all-free: #43a88c;
+  --taken: #f3c052;
 
   --theme-shade: 0%;
-  --fill-share: 38%;
-  --fill-yellow: 34%;
-  --fill-base: #25241d;
-  --on-fill: #f3eee1;
-  --c-green: #7fd0b6;
-  --c-blue: #6ea8ff;
-  --c-purple: #b68cff;
-  --c-pink: #ff8ac4;
-  --c-red: #ff7a70;
-  --c-orange: #ff9d52;
-  --c-yellow: #ecc94b;
+  --fill-share: 44%;
+  --fill-yellow: 43%;
+  --fill-base: #323027;
+  --on-fill: #ffffff;
+  --c-green: #6fe3c0;
+  --c-blue: #74aeff;
+  --c-purple: #bb92ff;
+  --c-pink: #ff8fc8;
+  --c-red: #ff857b;
+  --c-orange: #ffa35a;
+  --c-yellow: #f5d04e;
   --c-gray: #a3b0b6;
 }
