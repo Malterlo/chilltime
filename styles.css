@@ -117,10 +117,10 @@ body.article { display: block; height: auto; }
 .shade { position: absolute; inset-inline: 0; background: color-mix(in srgb, var(--c, var(--accent)) 10%, transparent); pointer-events: none; }
 
 /* The strip of days. Its columns share the width of the box, 3 or 7 at a time. */
-#scroller { grid-area: 2 / 1; --gutter: 46px; container-type: inline-size; overflow: auto; overscroll-behavior: contain; }
+#scroller { grid-area: 2 / 1; --gutter: 46px; container-type: inline-size; overflow: auto; overscroll-behavior: contain; touch-action: pan-y pinch-zoom; }
 #scroller { scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); }
 #scroller[data-view="month"] { scroll-padding-left: 0; }
-#scroller.gliding { scroll-snap-type: none; } /* trackpad.js moves it */
+#scroller.gliding { scroll-snap-type: none; } /* swipes.js moves it */
 #scroller[data-view="days"] { --count: 3; }
 #scroller[data-view="week"] { --count: 7; }
 #heads, #grid { width: max-content; grid-template-columns: var(--gutter) repeat(var(--days, 7), calc((var(--wide, 100cqw) - var(--gutter)) / var(--count, 7))); }
@@ -304,8 +304,8 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 .half button { font-weight: 600; }
 
 /* Pages that are swiped sideways, see pager.js */
-.pager { display: flex; align-items: flex-start; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.pager.gliding { scroll-snap-type: none; } /* trackpad.js moves it */
+.pager { display: flex; align-items: flex-start; overflow: auto hidden; overscroll-behavior-x: contain; touch-action: pan-y pinch-zoom; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.pager.gliding { scroll-snap-type: none; } /* swipes.js moves it */
 .pager > div { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
 
 /* A group: a week and one of its days, with the hours going down, or a month */
