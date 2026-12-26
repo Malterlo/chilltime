@@ -296,7 +296,7 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 .pager.gliding { scroll-snap-type: none; } /* trackpad.js moves it */
 .pager > div { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
 
-/* A group: one day with a row for each person, or a month */
+/* A group: a week and one of its days, with the hours going down, or a month */
 .everyone { grid-template-columns: minmax(0, 1fr); }
 .everyone .when { font-size: 1.0625rem; }
 .everyone > div:not(.segments) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -315,37 +315,45 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 .page .days [aria-pressed="true"] { background: var(--text); color: var(--card); }
 .page .days [aria-pressed="true"] b { color: inherit; }
 .page .days button:disabled { opacity: .4; }
-/* The hours of a day, small: yellow when everyone is free. */
+/* The hours of a day: green when everyone is free, yellow when someone is busy, pale when neither. */
+.everyone { --pale: color-mix(in srgb, var(--all-free) 16%, var(--card)); --gutter: 44px; }
+.everyone i.free, .key { background: var(--all-free); }
+.everyone i.taken { background: var(--taken); }
 .mini { position: relative; justify-self: stretch; height: 6px; margin-top: 3px; overflow: hidden; border-radius: 3px; }
-.mini.known, .key.taken { background: color-mix(in srgb, var(--c, var(--accent)) 42%, var(--card)); }
-.mini i { position: absolute; inset-block: 0; background: var(--free); }
+.mini.known { background: var(--pale); }
+.mini i { position: absolute; inset-block: 0; left: var(--from); width: var(--size); }
+.week-days { --tall: 182px; position: relative; grid-template-columns: var(--gutter) repeat(7, minmax(0, 1fr)); }
+.page .week-days button { align-content: start; padding: 4px 2px 3px; }
+.week-days .mini { height: var(--tall); border-radius: 6px; }
+.week-days .mini i { inset: var(--from) 0 auto; width: auto; height: var(--size); }
+.week-days .axis { align-self: end; margin-bottom: 4px; } /* the buttons' border and padding */
+.week-days .hour-lines { inset: auto 0 4px var(--gutter); }
 .month-days { row-gap: 4px; }
 .month-days > span { color: var(--muted); font-size: .8125rem; text-align: center; }
 .page .month-days button { min-height: 48px; }
-.lanes { --name: 68px; position: relative; padding-bottom: 22px; }
-.lanes ul { position: relative; list-style: none; display: grid; gap: 10px; margin: 0; padding: 8px 0; }
-.lanes li { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); align-items: center; font-size: .875rem; }
-.lanes li b { padding-right: 8px; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.lane { position: relative; height: 28px; }
-.lane i { position: absolute; inset-block: 0; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--accent)) 60%, var(--card)); }
-.lane.unknown { padding-left: 10px; border: 1px dashed var(--muted); border-radius: 8px; background: var(--card); color: var(--muted); font-size: .8125rem; line-height: 26px; }
-.bands { position: absolute; inset: 0 0 20px var(--name); }
-.bands i { position: absolute; inset-block: 0; border-radius: 10px; }
-.bands s { position: absolute; inset-block: 0; margin-left: -1px; border-left: 1px solid var(--line); }
-.at-now { position: absolute; inset: 0 0 20px var(--name); pointer-events: none; }
-.at-now i { position: absolute; inset-block: 0; border-left: 2px solid var(--now); }
-.bands i, .key { background: var(--free); }
+.lanes { --tall: 338px; --names: 26px; position: relative; padding: var(--names) 0 8px var(--gutter); }
+.lanes ul { position: relative; list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin: 0; padding: 0 6px; }
+.lanes li { position: relative; min-width: 0; font-size: .8125rem; }
+.lanes li b { position: absolute; inset: calc(-1 * var(--names)) 0 auto; overflow: hidden; font-weight: 600; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.lane { position: relative; height: var(--tall); overflow: hidden; border-radius: 8px; background: color-mix(in srgb, var(--all-free) 16%, transparent); }
+.lane i, .bands i { position: absolute; inset: var(--from) 0 auto; height: var(--size); border-radius: 6px; }
+.lane.unknown { display: grid; width: 100%; place-items: center; border: 1px dashed var(--muted); background: var(--card); color: var(--muted); writing-mode: vertical-rl; }
+.bands { position: absolute; inset: var(--names) 0 auto var(--gutter); height: var(--tall); }
+.hour-lines { position: absolute; height: var(--tall); pointer-events: none; }
+.lanes .hour-lines { inset: var(--names) 0 auto var(--gutter); }
+.hour-lines s { position: absolute; inset-inline: 0; border-top: 1px solid color-mix(in srgb, var(--text) 14%, transparent); }
+.everyone s.at-now { position: absolute; inset-inline: 0; border-top: 2px solid var(--now); }
 .key { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 5px; vertical-align: -1px; }
-.axis { position: absolute; inset: auto 0 0 var(--name); height: 18px; color: var(--muted); font-size: .75rem; }
-.axis span { position: absolute; white-space: nowrap; }
-.axis span:last-child { translate: -100%; }
+.key.taken { margin-left: 14px; }
+.axis { position: relative; height: var(--tall); color: var(--muted); font-size: .6875rem; }
+.lanes .axis { position: absolute; inset: var(--names) auto auto 0; width: var(--gutter); }
+.axis span { position: absolute; right: 6px; translate: 0 -50%; white-space: nowrap; }
 .day-body { display: grid; gap: 10px; }
 .day-body .line p b, .day-body .line p span { display: block; }
 .day-body .line p b { font-size: 1rem; }
 .day-body .line p span { color: var(--muted); font-size: .875rem; }
 .day-body .line { padding-top: 10px; border-top: 1px solid var(--line); }
 .page .keys { margin: 0; font-size: .8125rem; }
-.key.taken { margin-left: 14px; }
 .page .button { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 0 14px; border-radius: var(--radius); text-decoration: none; }
 .page .button.primary { color: var(--on-accent); }
 .page select { min-height: 48px; padding: 0 10px; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--card); color: inherit; font: inherit; }

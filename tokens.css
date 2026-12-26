@@ -24,7 +24,10 @@
   --draft-line: #a86400;
   --draft-text: #5c3700;
   --now: #c8322b;
-  --free: #ffc83d; /* when everyone is free, as in the logo */
+  --free: #ffc83d; /* the free time on the welcome page, as in the logo */
+  /* On a group's page: when everyone is free, and when someone is busy. */
+  --all-free: #35a566;
+  --taken: #ffc83d;
 
   --theme-shade: 28%; /* black mixed into a group's color, so it is readable as text */
   /* A filled event or group: this much of its color, mixed into a quiet base, under this text. */
@@ -59,6 +62,8 @@
   --draft-line: #e5a93b;
   --draft-text: #ffe2a8;
   --now: #ff7a70;
+  --all-free: #3f9d68;
+  --taken: #dba92f;
 
   --theme-shade: 0%;
   --fill-share: 38%;
