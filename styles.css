@@ -120,6 +120,7 @@ body.article { display: block; height: auto; }
 #scroller { grid-area: 2 / 1; --gutter: 46px; container-type: inline-size; overflow: auto; overscroll-behavior: contain; touch-action: pan-y pinch-zoom; }
 #scroller { scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); }
 #scroller[data-view="month"] { scroll-padding-left: 0; }
+@media (pointer: coarse) { #scroller, .pager { overflow-x: hidden !important; scroll-snap-type: none !important; } } /* a finger never moves these by itself, only swipes.js does */
 #scroller.gliding { scroll-snap-type: none; } /* swipes.js moves it */
 #scroller[data-view="days"] { --count: 3; }
 #scroller[data-view="week"] { --count: 7; }
