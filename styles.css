@@ -331,6 +331,8 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 .month-days { row-gap: 4px; }
 .month-days > span { color: var(--muted); font-size: .8125rem; text-align: center; }
 .page .month-days button { min-height: 48px; }
+.breakdown h3 { margin: 0; font-size: 1rem; }
+.page .breakdown .note { margin: 0; font-size: .8125rem; }
 .lanes { position: relative; padding: 8px 0 8px var(--gutter); }
 .lanes ul { position: relative; list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: min(6px, 1%); height: var(--tall); margin: 0; padding: 0 6px; }
 .lane { position: relative; min-width: 0; overflow: hidden; border-radius: 6px; background: color-mix(in srgb, var(--all-free) 16%, transparent); }
