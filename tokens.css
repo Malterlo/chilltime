@@ -1,7 +1,13 @@
 /* Served from here, so the font's maker never sees who visits. Other scripts use the system font. */
 @font-face { font-family: Figtree; src: url(figtree-latin.woff2) format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-/* Every color, font and radius lives here. A new theme only replaces these. */
+/* Every color, font and radius lives here. The rules that keep them together:
+   --c-*    one solid shade per color, the same in both themes, always under white: buttons, cards, dots,
+            graphs and the strip at the top (theme.js has them too). All eight are equally strong.
+   --ink-*  the same colors for text, icons and thin lines, readable on every background of the theme.
+   --soft   how much of a solid is mixed into a card for a quiet background, such as a busy time.
+   --sun    the logo's yellow, for whatever needs a look: busy in a group, a draft, a "maybe".
+   The app's accent is green. A group's page takes the group's color instead. */
 :root {
   color-scheme: light;
   --font: Figtree, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -9,40 +15,38 @@
   --round: 16px;
   --hour: 52px;
 
+  --c-green: #038669;
+  --c-blue: #3676ce;
+  --c-purple: #8264c9;
+  --c-pink: #c14c83;
+  --c-red: #cb4b43;
+  --c-orange: #bc5a18;
+  --c-yellow: #977007;
+  --c-gray: #697978;
+  --sun: #f6c453;
+  --on-sun: #1d2a24;
+  --on-accent: #ffffff;
+  --accent: var(--c-green);
+  --accent-ink: var(--ink-green);
+  --now: var(--ink-red); /* the time now, and what cannot be undone */
+
   --bg: #faf4e8;
   --card: #fffdf8;
   --surface: #f1e9d8;
   --line: #e6dcc8;
   --text: #1d2a24;
   --muted: #5d6359;
-  --accent: #0b6b57;
-  --on-accent: #ffffff;
-  --busy: #d9eadf;
-  --busy-text: #0d3f34;
-  --draft: #fff0c9;
-  --draft-stripe: #ffe19a;
-  --draft-line: #a86400;
-  --draft-text: #5c3700;
-  --now: #c8322b;
-  --free: #ffc83d; /* the free time on the welcome page, as in the logo */
-  /* On a group's page: when everyone is free, a lighter --accent, and when someone is busy, a softer --free. */
-  --all-free: #2b9079;
-  --taken: #f6c453;
-
-  --theme-shade: 28%; /* black mixed into a group's color, so it is readable as text */
-  /* A filled event or group: this much of its color, mixed into a quiet base, under this text. */
-  --fill-share: 70%;
-  --fill-yellow: 48%; /* more would be too light for the text */
-  --fill-base: #4b534d;
-  --on-fill: #ffffff;
-  --c-green: #0b6b57;
-  --c-blue: #1f6fd6;
-  --c-purple: #7a45c9;
-  --c-pink: #cf3b8b;
-  --c-red: #c8322b;
-  --c-orange: #d2620a;
-  --c-yellow: #c59a00;
-  --c-gray: #66737a;
+  --soft: 22%;
+  --draft: #fdf1d5;
+  --draft-stripe: #fbe3ad;
+  --ink-green: #066d55;
+  --ink-blue: #1d5eb4;
+  --ink-purple: #6d4fb0;
+  --ink-pink: #a7336c;
+  --ink-red: #b0312c;
+  --ink-orange: #9d4703;
+  --ink-yellow: #7c5c01;
+  --ink-gray: #556564;
 }
 /* theme.js sets this from the choice in Settings, or from the device. */
 :root[data-theme="dark"] {
@@ -53,29 +57,15 @@
   --line: #4d4a3b;
   --text: #f3eee1;
   --muted: #c3bdac;
-  --accent: #6fe3c0;
-  --on-accent: #08241d;
-  --busy: #2a5c4b;
-  --busy-text: #d3efe7;
-  --draft: #4a3712;
-  --draft-stripe: #614819;
-  --draft-line: #f5b843;
-  --draft-text: #ffe2a8;
-  --now: #ff857b;
-  --all-free: #43a88c;
-  --taken: #f3c052;
-
-  --theme-shade: 0%;
-  --fill-share: 44%;
-  --fill-yellow: 43%;
-  --fill-base: #323027;
-  --on-fill: #ffffff;
-  --c-green: #6fe3c0;
-  --c-blue: #74aeff;
-  --c-purple: #bb92ff;
-  --c-pink: #ff8fc8;
-  --c-red: #ff857b;
-  --c-orange: #ffa35a;
-  --c-yellow: #f5d04e;
-  --c-gray: #a3b0b6;
+  --soft: 42%;
+  --draft: #4a402a;
+  --draft-stripe: #5b4d2f;
+  --ink-green: #61d0ad;
+  --ink-blue: #95c0fe;
+  --ink-purple: #c6b4fe;
+  --ink-pink: #ffa1c7;
+  --ink-red: #fea59b;
+  --ink-orange: #ffaa7c;
+  --ink-yellow: #e7b95a;
+  --ink-gray: #b1c3c2;
 }

@@ -2,9 +2,9 @@
 // The choice is 'light', 'dark' or 'system', and is kept on this device.
 {
   const dark = matchMedia('(prefers-color-scheme: dark)')
-  // Each group color in a shade on which white and black are both readable, because some phones
-  // keep white symbols in the status bar even when it is light.
-  const TOPS = { green: '#1f816b', blue: '#2072dd', purple: '#8a5cd0', pink: '#ce3788', red: '#d43d36', orange: '#bc5809', yellow: '#907000', gray: '#69777e' }
+  // The solid colors, --c-* in tokens.css. White and black are both readable on them, because some
+  // phones keep white symbols in the status bar even when it is light.
+  const TOPS = { green: '#038669', blue: '#3676ce', purple: '#8264c9', pink: '#c14c83', red: '#cb4b43', orange: '#bc5a18', yellow: '#977007', gray: '#697978' }
   const get = () => {
     const saved = localStorage.getItem('theme')
     return saved === 'light' || saved === 'dark' ? saved : 'system'

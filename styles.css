@@ -22,7 +22,7 @@ button {
   cursor: pointer;
 }
 button:disabled { opacity: .5; cursor: default; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 .scroller:focus-visible, #log:focus-visible { outline-offset: -2px; }
 #save, #send, .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 
@@ -40,12 +40,12 @@ body.signed-out { display: grid; }
 .poster { display: grid; gap: 8px; margin-bottom: 28px; }
 .poster div { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; height: 30px; }
 .poster i { border-radius: 9px; background: color-mix(in srgb, var(--c) 40%, var(--card)); }
-.poster b { display: grid; place-items: center; height: 40px; margin: 0 33%; border-radius: 12px; background: var(--free); color: #1d2a24; }
+.poster b { display: grid; place-items: center; height: 40px; margin: 0 33%; border-radius: 12px; background: var(--sun); color: var(--on-sun); }
 #welcome p { color: var(--muted); }
 #welcome .brand { margin-bottom: 24px; color: var(--text); }
 #sign-in { width: 100%; background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 
-#welcome a, .article a { color: var(--accent); }
+#welcome a, .article a { color: var(--accent-ink); }
 
 /* Privacy page */
 body.article { display: block; height: auto; }
@@ -85,18 +85,18 @@ body.article { display: block; height: auto; }
   flex-direction: column;
 }
 .block b { font-weight: 650; }
-.block.busy { border: 0; background: var(--busy); color: var(--busy-text); }
-.c-green { --c: var(--c-green); } .c-blue { --c: var(--c-blue); } .c-purple { --c: var(--c-purple); } .c-pink { --c: var(--c-pink); }
-.c-red { --c: var(--c-red); } .c-orange { --c: var(--c-orange); } .c-yellow { --c: var(--c-yellow); } .c-gray { --c: var(--c-gray); }
-.block.busy[class*=" c-"] { background: color-mix(in srgb, var(--c) 24%, var(--card)); color: var(--text); }
+/* A busy time is a tint with a solid edge, and an event is solid in its group's color. */
+.block.busy { border: 0; border-left: 3px solid var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) calc(var(--soft) * 1.3), var(--card)); color: var(--text); }
+.c-green { --c: var(--c-green); --ink: var(--ink-green); } .c-blue { --c: var(--c-blue); --ink: var(--ink-blue); } .c-purple { --c: var(--c-purple); --ink: var(--ink-purple); } .c-pink { --c: var(--c-pink); --ink: var(--ink-pink); }
+.c-red { --c: var(--c-red); --ink: var(--ink-red); } .c-orange { --c: var(--c-orange); --ink: var(--ink-orange); } .c-yellow { --c: var(--c-yellow); --ink: var(--ink-yellow); } .c-gray { --c: var(--c-gray); --ink: var(--ink-gray); }
 .block.draft {
   z-index: 1;
-  border: 2px dashed var(--draft-line);
+  border: 2px dashed var(--ink-yellow);
   background: repeating-linear-gradient(135deg, var(--draft) 0 6px, var(--draft-stripe) 6px 12px);
-  color: var(--draft-text);
+  color: var(--text);
 }
-.block.event { z-index: 1; border: 0; background: var(--accent); color: var(--on-accent); }
-.block.event.unsure { border: 2px dotted var(--accent); background: var(--card); color: var(--text); }
+.block.event { z-index: 1; border: 0; background: var(--c, var(--accent)); color: var(--on-accent); }
+.block.event.unsure { border: 2px dotted var(--ink, var(--accent-ink)); background: var(--card); color: var(--text); }
 .block.event.beside { left: 40%; box-shadow: 0 0 0 2px var(--card); }
 .block.gone { border: 1px solid var(--now); background: var(--card); color: var(--now); }
 .block.gone span { text-decoration: line-through; }
@@ -105,9 +105,9 @@ body.article { display: block; height: auto; }
 .now::before { content: ""; position: absolute; left: -4px; top: -5px; width: 8px; height: 8px; border-radius: 4px; background: var(--now); }
 
 .trip { min-width: 0; min-height: 28px; margin: 0 1px 3px; padding: 3px 8px; overflow: hidden; border-radius: 5px; font-size: .8125rem; font-weight: 600; line-height: 1.4; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
-.trip.busy { border: 0; background: color-mix(in srgb, var(--c, var(--accent)) 30%, var(--card)); color: var(--text); }
+.trip.busy { border: 0; border-left: 3px solid var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) calc(var(--soft) * 1.3), var(--card)); color: var(--text); }
 .trip.date { border: 1px solid var(--line); background: var(--surface); color: var(--text); font-weight: 500; }
-.trip.draft { border: 2px dashed var(--draft-line); background: var(--draft); color: var(--draft-text); }
+.trip.draft { border: 2px dashed var(--ink-yellow); background: var(--draft); color: var(--text); }
 .trip.gone { border: 1px solid var(--now); color: var(--now); text-decoration: line-through; }
 .shade { position: absolute; inset-inline: 0; background: color-mix(in srgb, var(--c, var(--accent)) 10%, transparent); pointer-events: none; }
 
@@ -140,13 +140,13 @@ body.article { display: block; height: auto; }
 .cell.other { background: var(--surface); }
 .cell.other > b { color: var(--muted); font-weight: 400; }
 .chip { flex: none; padding: 0 3px; overflow: hidden; border-radius: 3px; white-space: nowrap; }
-.chip.busy { border-left: 3px solid var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 24%, var(--card)); }
-.chip.event { background: var(--accent); color: var(--on-accent); }
-.chip.event.unsure { border: 1px dotted var(--accent); background: var(--card); color: var(--text); }
-.chip.draft { border: 1px dashed var(--draft-line); background: var(--draft); color: var(--draft-text); }
+.chip.busy { border-left: 3px solid var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) calc(var(--soft) * 1.3), var(--card)); }
+.chip.event { background: var(--c, var(--accent)); color: var(--on-accent); }
+.chip.event.unsure { border: 1px dotted var(--ink, var(--accent-ink)); background: var(--card); color: var(--text); }
+.chip.draft { border: 1px dashed var(--ink-yellow); background: var(--draft); color: var(--text); }
 .chip.gone { border: 1px solid var(--now); color: var(--now); text-decoration: line-through; }
 .chip.span { --tall: .9375rem; align-self: start; height: var(--tall); margin: calc(27px + var(--row) * (var(--tall) + 2px)) 0 0; border-radius: 0; font-size: .6875rem; font-weight: 600; line-height: var(--tall); pointer-events: none; }
-.chip.span.busy { border-left-width: 0; background: color-mix(in srgb, var(--c, var(--accent)) 30%, var(--card)); }
+.chip.span.busy { border-left-width: 0; }
 .chip.span.date { border: solid var(--line); border-width: 1px 0; background: var(--card); line-height: calc(var(--tall) - 2px); font-weight: 500; }
 .chip.span.date.starts { border-left-width: 1px; } .chip.span.date.ends { border-right-width: 1px; }
 .chip.span.starts { margin-left: 2px; border-radius: 3px 0 0 3px; }
@@ -164,11 +164,11 @@ body.article { display: block; height: auto; }
 
 #tabs { flex: none; gap: 0; padding: 6px 8px; border-top: 1px solid var(--line); background: var(--card); }
 #tabs a { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; border-radius: var(--radius); color: var(--muted); font-size: .8125rem; font-weight: 600; text-decoration: none; }
-#tabs a[aria-current] { color: var(--accent); }
+#tabs a[aria-current] { color: var(--accent-ink); }
 svg { flex: none; }
 :is(.page, nav) .square, .square { display: grid; place-items: center; width: 44px; padding: 0; }
 .icon, #tabs svg, #chat svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-#tabs a[aria-current] svg { fill: var(--busy); }
+#tabs a[aria-current] svg { fill: color-mix(in srgb, var(--accent) var(--soft), var(--card)); }
 #tabs .brand { display: none; }
 #badge { position: absolute; top: 0; left: calc(50% + 6px); }
 
@@ -184,9 +184,8 @@ svg { flex: none; }
 .guest #guest-brand { display: flex; order: 1; padding: 12px 16px 0; }
 /* A group's own color replaces the app's on its pages. */
 .page[class*=" c-"] {
-  --accent: color-mix(in srgb, black var(--theme-shade), var(--c));
-  --busy: color-mix(in srgb, var(--c) 24%, var(--card));
-  --busy-text: var(--text);
+  --accent: var(--c);
+  --accent-ink: var(--ink);
 }
 .dot { flex: none; width: 14px; height: 14px; border-radius: 5px; background: var(--c); }
 #side { display: none; }
@@ -194,7 +193,7 @@ svg { flex: none; }
 .edit-group .line { justify-content: flex-end; }
 .page h1 { font-size: 1.75rem; margin: 0; overflow-wrap: anywhere; }
 .page h2 { font-size: 1.125rem; margin: 28px 0 10px; }
-.page a { color: var(--accent); }
+.page a { color: var(--accent-ink); }
 .page > a { display: inline-flex; align-items: center; min-height: 44px; }
 .page > button, .page form, .invite > button { margin: 4px 8px 4px 0; }
 .page input, .page textarea { flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid var(--muted); border-radius: 14px; background: var(--card); }
@@ -203,7 +202,7 @@ svg { flex: none; }
 .page :is(h1 + .note, header .note) { margin-block: 2px 0; font-size: 1rem; }
 .page h2 + .note { margin: -4px 0 10px; }
 .rows + .note { margin: 10px 0; }
-.hint { margin: 8px 0; padding: 10px 12px; border: 2px dashed var(--draft-line); border-radius: var(--radius); background: var(--draft); color: var(--draft-text); }
+.hint { margin: 8px 0; padding: 10px 12px; border: 2px dashed var(--ink-yellow); border-radius: var(--radius); background: var(--draft); color: var(--text); }
 .page .hint a { color: inherit; font-weight: 600; }
 .rows { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--round); background: var(--card); overflow: hidden; }
 .rows li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 64px; padding: 10px 16px; overflow-wrap: anywhere; }
@@ -240,7 +239,7 @@ svg { flex: none; }
 .today button span { font-size: .875rem; }
 .today .free time { padding-top: 3px; }
 .today .free p { margin: 0; padding: 3px 14px; color: var(--muted); font-size: .875rem; }
-.page .today .past button { background: color-mix(in srgb, var(--c) 20%, var(--card)); color: var(--muted); }
+.page .today .past button { background: color-mix(in srgb, var(--c) calc(var(--soft) / 2), var(--card)); color: var(--muted); }
 .page .month { position: sticky; top: -20px; z-index: 1; margin: 0; padding: 10px 0 8px; background: var(--bg); color: var(--muted); font-size: .9375rem; }
 .empty { display: grid; justify-items: start; gap: 12px; padding: 20px 16px; border: 2px dashed var(--line); border-radius: var(--round); }
 .empty p { margin: 0; }
@@ -250,15 +249,14 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 .page .slots + form.card { margin-top: 10px; }
 
 /* Groups, and events on Home, are filled with their color. An event of a group has the group's. */
-.page .filled { border-color: transparent; background: color-mix(in srgb, var(--c) var(--fill-share), var(--fill-base)); color: var(--on-fill); }
-.filled.c-yellow { --fill-share: var(--fill-yellow); }
+.page .filled { border-color: transparent; background: var(--c); color: var(--on-accent); }
 .page .rows .filled > .go, .page .rows .filled .grow > span { color: inherit; }
-.filled .tile { background: color-mix(in srgb, var(--on-fill) 13%, transparent); color: inherit; }
+.filled .tile { background: color-mix(in srgb, var(--on-accent) 13%, transparent); color: inherit; }
 .page .filled :is(.button.primary, .half button) { border-color: transparent; background: var(--card); color: var(--text); }
-.page .rows .filled > .go:hover { background: color-mix(in srgb, var(--on-fill) 12%, transparent); }
+.page .rows .filled > .go:hover { background: color-mix(in srgb, var(--on-accent) 12%, transparent); }
 .page .filled .count { background: var(--card); color: var(--text); }
 .filled :focus-visible { outline-color: currentColor; outline-offset: -4px; }
-.filled button:focus-visible { outline-color: var(--accent); }
+.filled button:focus-visible { outline-color: var(--accent-ink); }
 .rows.blocks { display: grid; gap: 8px; border: 0; border-radius: 0; background: none; overflow: visible; }
 .blocks li { border-radius: var(--round); overflow: hidden; }
 .blocks li + li { border-top: 0; }
@@ -277,7 +275,7 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 #settings .end { margin-top: 10px; }
 
 /* Rows that open something, and the squares in front of them */
-.tile { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: color-mix(in srgb, var(--c, var(--accent)) 20%, var(--card)); color: color-mix(in srgb, var(--c, var(--accent)) 80%, var(--text)); font-style: normal; font-weight: 800; }
+.tile { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: color-mix(in srgb, var(--c, var(--accent)) var(--soft), var(--card)); color: var(--ink, var(--accent-ink)); font-style: normal; font-weight: 800; }
 .tile { overflow: hidden; }
 .tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .tile.face, .photo-field.person .tile { border-radius: 50%; }
@@ -318,14 +316,14 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
 .page .days button { display: grid; align-content: center; justify-items: center; gap: 1px; min-height: 62px; padding: 0 5px; font-weight: 500; border-color: transparent; background: none; color: var(--muted); font-size: .8125rem; line-height: 1.3; }
 .days b { display: block; color: var(--text); font-size: 1.0625rem; }
-.page .days [aria-current] b { color: var(--accent); }
+.page .days [aria-current] b { color: var(--accent-ink); }
 .page .days [aria-pressed="true"] { background: var(--text); color: var(--card); }
 .page .days [aria-pressed="true"] b { color: inherit; }
 .page .days button:disabled { opacity: .4; }
 /* The hours of a day: green when everyone is free, yellow when someone is busy, pale when neither. */
-.everyone { --pale: color-mix(in srgb, var(--all-free) 16%, var(--card)); --gutter: 44px; --tall: 260px; } /* the week and the day have the same scale */
-.everyone i.free, .key { background: var(--all-free); }
-.everyone i.taken { background: var(--taken); }
+.everyone { --pale: color-mix(in srgb, var(--c-green) 16%, var(--card)); --gutter: 44px; --tall: 260px; } /* the week and the day have the same scale */
+.everyone i.free, .key { background: var(--c-green); }
+.everyone i.taken { background: var(--sun); }
 .mini { position: relative; justify-self: stretch; height: 6px; margin-top: 3px; overflow: hidden; border-radius: 3px; }
 .mini.known { background: var(--pale); }
 .mini i { position: absolute; inset-block: 0; left: var(--from); width: var(--size); }
@@ -345,7 +343,7 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 .names.upright b { justify-self: center; max-width: 100%; max-height: 96px; font-size: .75rem; line-height: 1.3; text-align: start; writing-mode: vertical-rl; rotate: 180deg; }
 .lanes { position: relative; padding: 8px 0 8px var(--gutter); }
 .lanes ul { position: relative; list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; height: var(--tall); margin: 0; padding: 0 6px; }
-.lane { position: relative; min-width: 0; overflow: hidden; border-radius: 6px; background: color-mix(in srgb, var(--all-free) 16%, transparent); }
+.lane { position: relative; min-width: 0; overflow: hidden; border-radius: 6px; background: color-mix(in srgb, var(--c-green) 16%, transparent); }
 :is(.names, .lanes ul):has(> :nth-child(9)) { gap: 2px; } /* a large group needs the room */
 .lane i { position: absolute; inset: calc(var(--from) + 1px) 0 auto; height: calc(var(--size) - 2px); border-radius: 5px; } /* a thin gap between blocks that touch */
 .hour-lines { position: absolute; height: var(--tall); pointer-events: none; }
@@ -384,14 +382,14 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 .votes button { padding: 0 6px; }
 .votes button { min-height: 48px; font-weight: 600; }
 .votes button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.slots li.lead { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.slots li.lead { border-color: var(--accent-ink); box-shadow: 0 0 0 1px var(--accent-ink); }
 .slots h3 { margin: 0; font-size: 1.125rem; }
 .slots p { margin: 6px 0; }
 .free { color: var(--muted); }
-.tag { padding: 3px 10px; border-radius: 12px; background: var(--busy); color: var(--busy-text); font-size: .8125rem; font-weight: 700; }
+.tag { padding: 3px 10px; border-radius: 12px; background: color-mix(in srgb, var(--accent) var(--soft), var(--card)); color: var(--text); font-size: .8125rem; font-weight: 700; }
 .meter { display: flex; gap: 3px; height: 10px; margin: 10px 0; }
 .meter i { border-radius: 5px; background: var(--accent); }
-.meter .maybe { background: var(--draft-stripe); box-shadow: inset 0 0 0 1px var(--draft-line); }
+.meter .maybe { background: var(--draft-stripe); box-shadow: inset 0 0 0 1px var(--ink-yellow); }
 .meter .no { background: none; box-shadow: inset 0 0 0 1px var(--muted); }
 .meter .none { background: var(--surface); }
 .final { display: grid; gap: 4px; margin: 16px 0; padding: 20px; border-radius: var(--round); background: var(--accent); color: var(--on-accent); }
@@ -410,7 +408,7 @@ form.stack > details[open] > summary::after { margin-top: 6px; rotate: 225deg; }
 .loading i { height: 64px; border-radius: var(--round); background: var(--surface); }
 .loading i:nth-of-type(2) { opacity: .7; }
 .loading i:nth-of-type(3) { opacity: .4; }
-#today.away { border-color: var(--accent); color: var(--accent); }
+#today.away { border-color: var(--accent-ink); color: var(--accent-ink); }
 
 /* What was just saved, with Undo. It lies over the calendar, right above the chat. */
 #toast { grid-area: 2 / 1; align-self: end; justify-self: center; z-index: 5; display: flex; align-items: center; gap: 4px; max-width: calc(100% - 24px); min-height: 48px; margin-bottom: 12px; padding: 2px 4px 2px 18px; border-radius: 16px; background: var(--text); color: var(--bg); font-weight: 500; }
@@ -490,7 +488,7 @@ dialog::backdrop { background: #0007; }
 /* Pressed: a tint of the accent, which is the group's color on its pages, over whatever is there.
    What is filled already takes a tint of its own text instead. */
 :is(button:not(:disabled), .button, label, #tabs a, .rows a, .card a.title):active {
-  --press: color-mix(in srgb, var(--accent) 20%, transparent);
+  --press: color-mix(in srgb, var(--accent-ink) 20%, transparent);
   background-image: linear-gradient(var(--press), var(--press)) !important;
 }
 :is(.primary, #save, #send, .block, [aria-pressed="true"], .filled a, .filled button, .today button, .day-toggle:has(:checked)):active { --press: color-mix(in srgb, currentColor 18%, transparent) !important; }
@@ -508,7 +506,7 @@ label:not(.swatch, .day-toggle, .check, .rows label):active { background-image: 
   @keyframes wait { to { opacity: .3; } }
 }
 @media (prefers-reduced-motion: no-preference) { dialog[open] { animation: up .2s ease-out; } @keyframes up { from { transform: translateY(24px); } } }
-dialog a { color: var(--accent); }
+dialog a { color: var(--accent-ink); }
 dialog h2 { margin: 0; font-size: 1.25rem; font-weight: 800; }
 dialog p { margin: 4px 0 16px; color: var(--muted); }
 dialog button { display: block; width: 100%; margin-top: 8px; }
@@ -539,7 +537,7 @@ dialog button { display: block; width: 100%; margin-top: 8px; }
 #edit .pair { margin-bottom: 12px; }
 .swatch, .day-toggle { position: relative; display: grid; place-items: center; min-width: 44px; height: 44px; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; font-size: .875rem; }
 .swatch input, .day-toggle input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.swatch[class*=" c-"] { border: 6px solid transparent; border-radius: 17px; background: var(--c) padding-box; color: var(--card); }
+.swatch[class*=" c-"] { border: 6px solid transparent; border-radius: 17px; background: var(--c) padding-box; color: var(--on-accent); }
 .swatch:not([class*=" c-"]) { padding: 0 10px; }
 .swatch:has(:checked) { outline: 3px solid var(--text); outline-offset: -1px; font-weight: 600; }
 .swatch[class*=" c-"]:has(:checked) { outline-offset: -4px; }
@@ -549,7 +547,7 @@ dialog button { display: block; width: 100%; margin-top: 8px; }
 #edit-days legend { grid-column: 1 / -1; }
 .day-toggle { min-width: 0; }
 .day-toggle:has(:checked) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
-.swatch:has(:focus-visible), .day-toggle:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.swatch:has(:focus-visible), .day-toggle:has(:focus-visible) { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
 #remove { color: var(--now); }
 
 @media (min-width: 900px) {
@@ -560,7 +558,7 @@ dialog button { display: block; width: 100%; margin-top: 8px; }
   #tabs .brand { display: flex; padding: 0 14px 20px; font-size: 1.125rem; }
   #tabs a { flex: none; flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 48px; padding: 0 14px; font-size: 1rem; }
   #tabs a:hover { background: var(--surface); }
-  #tabs a[aria-current] { background: var(--busy); color: var(--text); }
+  #tabs a[aria-current] { background: color-mix(in srgb, var(--accent) var(--soft), var(--card)); color: var(--text); }
   #badge { position: static; margin-left: auto; }
   /* Centered in what the menu leaves: half the window, less half the menu, less half the page. */
   .page { padding: 36px max(40px, 50% - 116px - 340px) 56px; }
