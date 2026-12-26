@@ -84,7 +84,11 @@ body.article { display: block; height: auto; }
   display: flex;
   flex-direction: column;
 }
+.block { white-space: normal; } /* long names take a second line */
 .block b { font-weight: 650; }
+.block.short { flex-flow: row; column-gap: 5px; align-items: center; white-space: nowrap; } /* the name and the time on one line */
+.block.short :is(b, span) { flex: none; }
+.block.tiny { min-height: 12px; }
 /* A busy time is a tint with a solid edge, and an event is solid in its group's color. */
 .block.busy { border: 0; border-left: 3px solid var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) calc(var(--soft) * 1.3), var(--card)); color: var(--text); }
 .c-green { --c: var(--c-green); --ink: var(--ink-green); } .c-blue { --c: var(--c-blue); --ink: var(--ink-blue); } .c-purple { --c: var(--c-purple); --ink: var(--ink-purple); } .c-pink { --c: var(--c-pink); --ink: var(--ink-pink); }
@@ -127,7 +131,9 @@ body.article { display: block; height: auto; }
 #grid .hours { position: sticky; left: 0; z-index: 3; background: var(--card); }
 [data-view="days"] .head { font-size: .8125rem; }
 [data-view="days"] .head b { font-size: 1.125rem; }
-[data-view="days"] .block { inset-inline: 2px; padding: 4px 7px; border-radius: 8px; font-size: .8125rem; }
+[data-view="days"] .block { inset-inline: 2px; padding: 2px 7px; border-radius: 8px; font-size: .8125rem; }
+[data-view] .block.short { padding-block: 0; }
+[data-view] .block.tiny { border-radius: 4px; font-size: .6875rem; line-height: 1; }
 
 /* Month */
 #month { display: flex; width: max-content; min-height: 100%; }
@@ -322,7 +328,7 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 .page .days [aria-pressed="true"] b { color: inherit; }
 .page .days button:disabled { opacity: .4; }
 /* The hours of a day: green when everyone is free, yellow when someone is busy, pale when neither. */
-.everyone { --pale: color-mix(in srgb, var(--c-green) 16%, var(--card)); --gutter: 44px; --tall: 260px; } /* the week and the day have the same scale */
+.everyone { --pale: color-mix(in srgb, var(--c-green) 16%, var(--card)); --gutter: 44px; --tall: 160px; } /* the week and the day have the same scale */
 .everyone i.free, .key { background: var(--c-green); }
 .everyone i.taken { background: var(--sun); }
 .mini { position: relative; justify-self: stretch; height: 6px; margin-top: 3px; overflow: hidden; border-radius: 3px; }
@@ -460,9 +466,9 @@ form.stack > details[open] > summary::after { margin-top: 6px; rotate: 225deg; }
       .guest #guest-brand { padding-top: 4px; }
     }
   }
-  /* Seven days on a phone: names only, on one line. */
+  /* Seven days on a phone: names only, broken between words. */
   [data-view="week"] .block { padding: 3px; font-size: .625rem; }
-  [data-view="week"] .block b { overflow-wrap: normal; white-space: nowrap; }
+  [data-view="week"] .block b { overflow-wrap: normal; }
   [data-view="week"] .block:not(.draft, .gone) span { display: none; }
 }
 /* With the keyboard open there is little room, so the calendar gets what there is. */
@@ -576,7 +582,7 @@ dialog button { display: block; width: 100%; margin-top: 8px; }
   #side-groups { display: grid; gap: 4px; }
   #side p { margin: 0; padding: 4px 14px 6px; color: var(--muted); font-size: .875rem; }
   #tabs #side a { min-height: 44px; padding: 0 14px; color: var(--text); font-size: .9375rem; overflow-wrap: anywhere; }
-  [data-view="week"] .block { inset-inline: 2px; padding: 5px 7px; border-radius: 9px; font-size: .8125rem; }
+  [data-view="week"] .block { inset-inline: 2px; padding: 2px 7px; border-radius: 9px; font-size: .8125rem; }
   #heads .head { padding: 6px 0; font-size: .8125rem; }
   #heads .head b { font-size: 1.125rem; line-height: 28px; }
   #heads .head[aria-current] b { width: 32px; }

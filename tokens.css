@@ -13,7 +13,7 @@
   --font: Figtree, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius: 12px;
   --round: 16px;
-  --hour: 52px;
+  --hour: max(1.625rem, (100dvh - 300px) / 24); /* on a tall screen the whole day fills it */
 
   --c-green: #038669;
   --c-blue: #3676ce;
