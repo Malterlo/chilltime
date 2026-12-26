@@ -398,6 +398,7 @@ form.stack > details[open] > summary::after { margin-top: 6px; rotate: 225deg; }
     .page .dock { right: auto; left: 16px; }
     #calendar-page header, #form, #actions, .line:has(> :is(button, .button, nav)), .rows li:has(> :is(button, .button)) { flex-direction: row-reverse; justify-content: flex-end; }
     .empty button { justify-self: start; }
+    .group-head .title { justify-content: flex-end; }
     #chat-close { margin: -6px 0 -6px -6px; }
   }
   /* A short list of groups sits in the middle, nearer the thumb. A long one starts at the top and scrolls. */
