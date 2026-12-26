@@ -11,8 +11,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <script src="theme.js?v=fa2f32b706"></script>
   <link rel="stylesheet" href="tokens.css?v=c8b25fe31e">
-  <link rel="stylesheet" href="styles.css?v=dc328dc6c1">
-  <script type="module" src="app.js?v=732731c91c"></script>
+  <link rel="stylesheet" href="styles.css?v=b7c3470bc7">
+  <script type="module" src="app.js?v=bb9b4a1906"></script>
 </head>
 <body class="signed-out">
   <section id="welcome">
@@ -69,6 +69,8 @@
 
   <main id="settings" class="page">
     <h1>Settings</h1>
+    <h2>Profile</h2>
+    <ul class="rows"><li><button id="profile-open" type="button"><span id="profile-face"></span><span class="grow"><b>Name and picture</b> <span id="profile-state"></span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></li></ul>
     <p id="account" class="note"></p>
     <h2>Calendars</h2>
     <ul class="rows">
@@ -202,6 +204,18 @@
       <button id="calendar-leave" class="danger" type="button">Disconnect</button>
       <button id="calendar-back" type="button">Back to your calendars</button>
       <button id="calendar-close" type="button">Close</button>
+    </form>
+  </dialog>
+
+  <dialog id="profile" aria-labelledby="profile-title">
+    <h2 id="profile-title">Name and picture</h2>
+    <form id="profile-form" novalidate>
+      <div id="profile-photo"></div>
+      <label class="field">Name <input id="profile-name" maxlength="80" autocomplete="name"></label>
+      <p class="note">People in your groups see both. The Telegram bot also uses this name.</p>
+      <p id="profile-note" role="status"></p>
+      <button id="profile-save" class="primary">Save</button>
+      <button id="profile-close" type="button">Cancel</button>
     </form>
   </dialog>
 

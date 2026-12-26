@@ -277,6 +277,12 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 
 /* Rows that open something, and the squares in front of them */
 .tile { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: color-mix(in srgb, var(--c, var(--accent)) 20%, var(--card)); color: color-mix(in srgb, var(--c, var(--accent)) 80%, var(--text)); font-style: normal; font-weight: 800; }
+.tile { overflow: hidden; }
+.tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tile.face, .photo-field.person .tile { border-radius: 50%; }
+.photo-field { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.photo-field .tile { width: 72px; height: 72px; border-radius: 20px; font-size: 1.5rem; }
+.photo-field button { display: inline-block; width: auto; margin: 0; }
 .rows .grow { flex: 1; min-width: 0; color: inherit; font-size: 1rem; }
 .rows b { font-weight: 600; }
 .rows .to { padding: 0; }
@@ -333,6 +339,9 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 .page .month-days button { min-height: 48px; }
 .breakdown h3 { margin: 0; font-size: 1rem; }
 .page .breakdown .note { margin: 0; font-size: .8125rem; }
+.names { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: min(6px, 1%); align-items: end; margin-left: var(--gutter); padding: 0 6px; } /* the same columns as .lanes ul */
+.names b { overflow: hidden; font-size: .8125rem; font-weight: 600; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.names.upright b { justify-self: center; max-width: 100%; max-height: 96px; font-size: .75rem; line-height: 1.3; text-align: start; writing-mode: vertical-rl; rotate: 180deg; }
 .lanes { position: relative; padding: 8px 0 8px var(--gutter); }
 .lanes ul { position: relative; list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: min(6px, 1%); height: var(--tall); margin: 0; padding: 0 6px; }
 .lane { position: relative; min-width: 0; overflow: hidden; border-radius: 6px; background: color-mix(in srgb, var(--all-free) 16%, transparent); }
@@ -490,7 +499,10 @@ dialog a { color: var(--accent); }
 dialog h2 { margin: 0; font-size: 1.25rem; font-weight: 800; }
 dialog p { margin: 4px 0 16px; color: var(--muted); }
 dialog button { display: block; width: 100%; margin-top: 8px; }
-#edit, #calendar-form { display: block; }
+#edit, #calendar-form, #profile-form { display: block; }
+#profile .field { margin-top: 14px; }
+#profile-note { margin: 10px 0 0; }
+#profile-note:empty { display: none; }
 :is(#calendar, #feed) ol { margin: 0 0 12px; padding-left: 22px; }
 :is(#calendar, #feed) ol li { margin: 6px 0; }
 #calendar .rows { margin: 0 0 12px; }
@@ -498,10 +510,10 @@ dialog button { display: block; width: 100%; margin-top: 8px; }
 #calendar .rows button { display: flex; align-items: center; gap: 12px; min-height: 64px; margin: 0; padding: 10px 16px; border: 0; border-radius: 0; background: none; font-weight: 400; text-align: left; }
 #calendar .rows .dot:not([class*=" c-"]) { border: 2px solid var(--muted); background: none; } /* no color chosen */
 #calendar-title:focus-visible { outline: none; } /* focused only to be read out */
-:is(#calendar, #feed) .field input { width: 100%; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--card); font-weight: 400; }
+:is(#calendar, #feed, #profile) .field input { width: 100%; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--card); font-weight: 400; }
 #calendar .check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 4px; }
 #calendar .check input { width: 20px; height: 20px; accent-color: var(--accent); }
-:is(#calendar, #feed) .note { margin: 4px 0 12px; }
+:is(#calendar, #feed, #profile) .note { margin: 4px 0 12px; }
 #calendar-note, #feed-note { margin: 10px 0 0; }
 #calendar-note:empty, #feed-note:empty, #calendar-text:empty { display: none; }
 :is(#calendar, #feed) p { margin-bottom: 10px; }
