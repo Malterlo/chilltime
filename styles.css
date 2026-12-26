@@ -286,7 +286,17 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 .half { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .half button { font-weight: 600; }
 
-/* A group: one day with a row for each person */
+/* Pages that are swiped sideways, see pager.js */
+.pager { display: flex; align-items: flex-start; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.pager.gliding { scroll-snap-type: none; } /* trackpad.js moves it */
+.pager > div { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+
+/* A group: one day with a row for each person, or a month */
+.everyone { grid-template-columns: minmax(0, 1fr); }
+.everyone .when { font-size: 1.0625rem; }
+.everyone > div:not(.segments) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.everyone > [hidden] { display: none !important; }
+.back-today.here { visibility: hidden; }
 .page > .group-head { flex-wrap: wrap; margin-bottom: 0; }
 .col > .line nav { margin-block: -10px; } /* taller than the heading, but takes no more room */
 .group-head .title { flex: 1 1 200px; }
@@ -294,27 +304,43 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 .page a.button:not(.primary) { flex: none; padding: 0 16px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-weight: 600; }
 .page a.button:hover { border-color: var(--muted); }
 .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
-.page .days button { min-height: 52px; padding: 0; font-weight: 500; border-color: transparent; background: none; color: var(--muted); font-size: .8125rem; line-height: 1.3; }
+.page .days button { display: grid; align-content: center; justify-items: center; gap: 1px; min-height: 62px; padding: 0 5px; font-weight: 500; border-color: transparent; background: none; color: var(--muted); font-size: .8125rem; line-height: 1.3; }
 .days b { display: block; color: var(--text); font-size: 1.0625rem; }
+.page .days [aria-current] b { color: var(--accent); }
 .page .days [aria-pressed="true"] { background: var(--text); color: var(--card); }
-.days [aria-pressed="true"] b { color: inherit; }
-.lanes { --name: 64px; position: relative; padding-bottom: 22px; }
-.lanes ul { position: relative; list-style: none; display: grid; gap: 8px; margin: 0; padding: 6px 0; }
+.page .days [aria-pressed="true"] b { color: inherit; }
+.page .days button:disabled { opacity: .4; }
+/* The hours of a day, small: yellow when everyone is free. */
+.mini { position: relative; justify-self: stretch; height: 6px; margin-top: 3px; overflow: hidden; border-radius: 3px; }
+.mini.known, .key.taken { background: color-mix(in srgb, var(--c, var(--accent)) 42%, var(--card)); }
+.mini i { position: absolute; inset-block: 0; background: var(--free); }
+.month-days { row-gap: 4px; }
+.month-days > span { color: var(--muted); font-size: .8125rem; text-align: center; }
+.page .month-days button { min-height: 48px; }
+.lanes { --name: 68px; position: relative; padding-bottom: 22px; }
+.lanes ul { position: relative; list-style: none; display: grid; gap: 10px; margin: 0; padding: 8px 0; }
 .lanes li { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); align-items: center; font-size: .875rem; }
 .lanes li b { padding-right: 8px; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.lane { position: relative; height: 26px; }
-.lane::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--line); }
-.lane i { position: absolute; inset-block: 0; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--accent)) 42%, var(--card)); }
-.lane.unknown { padding-left: 10px; border: 1px dashed var(--muted); border-radius: 8px; background: var(--card); color: var(--muted); font-size: .8125rem; line-height: 24px; }
-.lane.unknown::before { content: none; }
+.lane { position: relative; height: 28px; }
+.lane i { position: absolute; inset-block: 0; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--accent)) 60%, var(--card)); }
+.lane.unknown { padding-left: 10px; border: 1px dashed var(--muted); border-radius: 8px; background: var(--card); color: var(--muted); font-size: .8125rem; line-height: 26px; }
 .bands { position: absolute; inset: 0 0 20px var(--name); }
 .bands i { position: absolute; inset-block: 0; border-radius: 10px; }
+.bands s { position: absolute; inset-block: 0; margin-left: -1px; border-left: 1px solid var(--line); }
+.at-now { position: absolute; inset: 0 0 20px var(--name); pointer-events: none; }
+.at-now i { position: absolute; inset-block: 0; border-left: 2px solid var(--now); }
 .bands i, .key { background: var(--free); }
 .key { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 5px; vertical-align: -1px; }
 .axis { position: absolute; inset: auto 0 0 var(--name); height: 18px; color: var(--muted); font-size: .75rem; }
 .axis span { position: absolute; white-space: nowrap; }
+.axis span:last-child { translate: -100%; }
 .day-body { display: grid; gap: 10px; }
-.day-body .line p { font-size: 1rem; }
+.day-body .line p b, .day-body .line p span { display: block; }
+.day-body .line p b { font-size: 1rem; }
+.day-body .line p span { color: var(--muted); font-size: .875rem; }
+.day-body .line { padding-top: 10px; border-top: 1px solid var(--line); }
+.page .keys { margin: 0; font-size: .8125rem; }
+.key.taken { margin-left: 14px; }
 .page .button { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 0 14px; border-radius: var(--radius); text-decoration: none; }
 .page .button.primary { color: var(--on-accent); }
 .page select { min-height: 48px; padding: 0 10px; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--card); color: inherit; font: inherit; }
@@ -389,7 +415,7 @@ form.stack > details[open] > summary::after { margin-top: 6px; rotate: 225deg; }
   #calendar-page #scroller { border-bottom: 1px solid var(--line); }
   #chat { border-top: 0; }
   #scroller, #log { scrollbar-width: none; }
-  #prev, #next, #chat-open { display: none; } /* swipe instead, and the chat is always there */
+  #prev, #next, #chat-open, nav:has(> .back-today) .square, nav:has(> .here) { display: none; } /* swipe instead, and the chat is always there */
   /* A page's main button floats in reach of a thumb: just above the tabs, which are 65px tall. */
   .page .dock { position: fixed; right: 16px; bottom: 77px; z-index: 4; min-height: 48px; padding: 0 18px; border-radius: 24px; box-shadow: 0 4px 16px #0003; }
   .page:has(.dock) { padding-bottom: 92px; }
