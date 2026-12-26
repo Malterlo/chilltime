@@ -11,8 +11,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <script src="theme.js?v=fa2f32b706"></script>
   <link rel="stylesheet" href="tokens.css?v=dd6d588490">
-  <link rel="stylesheet" href="styles.css?v=e220cf2ede">
-  <script type="module" src="app.js?v=3a0e02e6a5"></script>
+  <link rel="stylesheet" href="styles.css?v=2866e07a48">
+  <script type="module" src="app.js?v=a8faff9b2a"></script>
 </head>
 <body class="signed-out">
   <section id="welcome">
@@ -78,6 +78,11 @@
     </ul>
     <p class="note">Set up either direction once and it keeps updating by itself. It is not instant, and each direction is one-way.</p>
     <input id="file" type="file" accept=".ics,text/calendar" aria-label="Calendar file" hidden>
+    <section id="dates" aria-labelledby="dates-title" hidden>
+      <h2 id="dates-title">Dates from Telegram</h2>
+      <ul id="date-choices" class="rows"></ul>
+      <p class="note">They show on your calendar and never count as busy. The Telegram bot keeps them up to date.</p>
+    </section>
     <h2>Notifications</h2>
     <ul class="rows"><li><button id="push" type="button"><i class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7zM10 20h4"/></svg></i><span class="grow"><b>Notifications</b> <span id="push-state"></span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></li></ul>
     <h2>Telegram</h2>

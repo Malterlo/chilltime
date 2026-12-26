@@ -105,6 +105,7 @@ body.article { display: block; height: auto; }
 
 .trip { min-width: 0; min-height: 28px; margin: 0 1px 3px; padding: 3px 8px; overflow: hidden; border-radius: 5px; font-size: .8125rem; font-weight: 600; line-height: 1.4; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
 .trip.busy { border: 0; background: color-mix(in srgb, var(--c, var(--accent)) 30%, var(--card)); color: var(--text); }
+.trip.date { border: 1px solid var(--line); background: var(--surface); color: var(--text); font-weight: 500; }
 .trip.draft { border: 2px dashed var(--draft-line); background: var(--draft); color: var(--draft-text); }
 .trip.gone { border: 1px solid var(--now); color: var(--now); text-decoration: line-through; }
 .shade { position: absolute; inset-inline: 0; background: color-mix(in srgb, var(--c, var(--accent)) 10%, transparent); pointer-events: none; }
@@ -119,7 +120,7 @@ body.article { display: block; height: auto; }
 #heads, #grid { width: max-content; grid-template-columns: var(--gutter) repeat(var(--days, 7), calc((var(--wide, 100cqw) - var(--gutter)) / var(--count, 7))); }
 #heads { min-width: 100%; z-index: 4; }
 [data-view="days"] .head, [data-view="week"] .head.monday { scroll-snap-align: start; }
-.corner { position: sticky; left: 0; z-index: 1; grid-row: 1 / span 9; background: var(--card); }
+.corner { position: sticky; left: 0; z-index: 1; grid-row: 1 / span 20; background: var(--card); }
 #heads .head { grid-row: 1; }
 #grid .hours { position: sticky; left: 0; z-index: 3; background: var(--card); }
 [data-view="days"] .head { font-size: .8125rem; }
@@ -145,6 +146,8 @@ body.article { display: block; height: auto; }
 .chip.gone { border: 1px solid var(--now); color: var(--now); text-decoration: line-through; }
 .chip.span { --tall: .9375rem; align-self: start; height: var(--tall); margin: calc(27px + var(--row) * (var(--tall) + 2px)) 0 0; border-radius: 0; font-size: .6875rem; font-weight: 600; line-height: var(--tall); pointer-events: none; }
 .chip.span.busy { border-left-width: 0; background: color-mix(in srgb, var(--c, var(--accent)) 30%, var(--card)); }
+.chip.span.date { border: solid var(--line); border-width: 1px 0; background: var(--card); line-height: calc(var(--tall) - 2px); font-weight: 500; }
+.chip.span.date.starts { border-left-width: 1px; } .chip.span.date.ends { border-right-width: 1px; }
 .chip.span.starts { margin-left: 2px; border-radius: 3px 0 0 3px; }
 .chip.span.busy.starts { border-left-width: 3px; }
 .chip.span.ends { margin-right: 2px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; }
@@ -227,6 +230,8 @@ svg { flex: none; }
 .filled a.title:hover h2 { text-decoration: underline; }
 .card p { margin: 0; font-size: .875rem; }
 .page .card .button { justify-content: center; margin: 0; }
+.card .check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.page .card .check input, #settings .rows input { flex: none; width: 20px; height: 20px; min-height: 0; margin: 0; accent-color: var(--accent); }
 .today { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .today li { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 12px; }
 .today time { padding-top: 11px; color: var(--muted); font-size: .875rem; text-align: right; }
@@ -264,8 +269,8 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 
 /* You */
 #settings .rows li { padding: 0; }
-#settings .rows :is(button, a) { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px; border: 0; border-radius: 0; background: none; color: var(--text); font-weight: 400; text-align: left; }
-#settings .rows :is(button, a):hover { background: var(--surface); }
+#settings .rows :is(button, a, label) { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px; border: 0; border-radius: 0; background: none; color: var(--text); font-weight: 400; text-align: left; }
+#settings .rows :is(button, a, label):hover { background: var(--surface); }
 #settings .rows :focus-visible { outline-offset: -3px; }
 #settings #sign-out { flex: 1; font-weight: 600; }
 #settings .end { margin-top: 10px; }

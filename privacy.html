@@ -8,13 +8,13 @@
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <script src="theme.js?v=fa2f32b706"></script>
   <link rel="stylesheet" href="tokens.css?v=dd6d588490">
-  <link rel="stylesheet" href="styles.css?v=e220cf2ede">
+  <link rel="stylesheet" href="styles.css?v=2866e07a48">
 </head>
 <body class="article">
   <main>
     <a href="./">‹ Back to ChillTime</a>
     <h1>Privacy</h1>
-    <p class="note">Last updated December 25, 2026</p>
+    <p class="note">Last updated December 26, 2026</p>
     <p>ChillTime helps groups find a time to meet. It is a small personal project. It has no ads and no tracking, and your data is not sold.</p>
 
     <h2>What is stored</h2>
@@ -23,6 +23,7 @@
       <li><b>Your schedule:</b> the busy times you save, and the names and colors you give them.</li>
       <li><b>Groups and events:</b> groups you join, events and their details, invitations, votes and whether you are coming.</li>
       <li><b>If you connect Telegram:</b> your Telegram account number, linked to your account here, and the group chat you connected from.</li>
+      <li><b>If you save your birthday with the Telegram bot:</b> your Telegram name with the day and month, never the year. This also happens if you do not use this app.</li>
       <li><b>If you connect Google Calendar:</b> its secret address, encrypted, and the busy times found in it with the names of those events. Your calendar is read about every hour. Places, people and descriptions in it are thrown away each time.</li>
       <li><b>If you turn on notifications:</b> the address your browser gives that device for them, its time zone, and for 30 days which ones were sent.</li>
       <li><b>If you vote as a guest:</b> the name you type and your votes.</li>
@@ -33,7 +34,8 @@
     <ul>
       <li><b>People in your groups</b> see your name, when you are busy (including events you said yes to in other groups, without their names), your votes and your answers. The app never shows them your email or the names of your busy times.</li>
       <li><b>If you connect Telegram,</b> the bot can tell that Telegram group your name and when you are free or busy, also people there who do not use this app. It never says there what you are doing. In the morning it sends you a private Telegram message with your own events that day and their names, unless you turn that off with <b>/reminders</b>.</li>
-      <li><b>If you make a private link for Google Calendar,</b> anyone who has that link sees your schedule and group events with their names. Google reads it when you add it there. You can turn it off at any time.</li>
+      <li><b>Birthdays saved with the bot</b> show on the calendar of everyone in that Telegram group's group here, and in their private links for Google Calendar.</li>
+      <li><b>If you make a private link for Google Calendar,</b> anyone who has that link sees your schedule, group events and the dates you show, with their names. Google reads it when you add it there. You can turn it off at any time.</li>
       <li><b>If you turn on notifications,</b> they show the names of events and groups, also on a locked screen. They pass through your browser's maker, such as Google, Apple or Mozilla, encrypted so it cannot read them.</li>
       <li><b>Anyone with a guest link</b> sees that event, its details, its times and the vote totals. They do not see schedules or the member list.</li>
       <li><b>The person who runs this app</b> can reach the database to keep it working, so please do not put secrets in the names of your busy times.</li>
@@ -49,6 +51,7 @@
       <li>Leave a group to remove your votes in it. If you own a group, deleting it also deletes its events and votes.</li>
       <li>Press <b>Google Calendar</b>, then <b>Disconnect</b>, to delete its address and every time that came from it. You can also reset the address in Google Calendar's settings, so the old one stops working.</li>
       <li>Disconnect Telegram on its page here, or with <b>/schedule</b> in the bot, to remove that link and leave the bot's group.</li>
+      <li>Send the bot <b>/birthday remove</b> to delete your birthday here too, within a few minutes.</li>
       <li>Turn off <b>Notifications</b> in Settings, or sign out, to delete that device's address.</li>
       <li>To delete your whole account or a guest vote, or to ask a question, <a href="https://github.com/Malterlo/chilltime/issues">open a request on GitHub</a>. Requests there are public, so do not include private details.</li>
     </ul>
