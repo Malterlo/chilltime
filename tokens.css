@@ -27,6 +27,11 @@
   --free: #ffc83d; /* when everyone is free, as in the logo */
 
   --theme-shade: 28%; /* black mixed into a group's color, so it is readable as text */
+  /* A filled event or group: this much of its color, mixed into a quiet base, under this text. */
+  --fill-share: 70%;
+  --fill-yellow: 48%; /* more would be too light for the text */
+  --fill-base: #4b534d;
+  --on-fill: #ffffff;
   --c-green: #0b6b57;
   --c-blue: #1f6fd6;
   --c-purple: #7a45c9;
@@ -56,6 +61,10 @@
   --now: #ff7a70;
 
   --theme-shade: 0%;
+  --fill-share: 38%;
+  --fill-yellow: 34%;
+  --fill-base: #25241d;
+  --on-fill: #f3eee1;
   --c-green: #7fd0b6;
   --c-blue: #6ea8ff;
   --c-purple: #b68cff;
