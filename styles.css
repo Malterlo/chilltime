@@ -490,7 +490,12 @@ dialog p { margin: 4px 0 16px; color: var(--muted); }
 dialog button { display: block; width: 100%; margin-top: 8px; }
 #edit, #calendar-form { display: block; }
 :is(#calendar, #feed) ol { margin: 0 0 12px; padding-left: 22px; }
-:is(#calendar, #feed) li { margin: 6px 0; }
+:is(#calendar, #feed) ol li { margin: 6px 0; }
+#calendar .rows { margin: 0 0 12px; }
+#calendar .rows li { padding: 0; }
+#calendar .rows button { display: flex; align-items: center; gap: 12px; min-height: 64px; margin: 0; padding: 10px 16px; border: 0; border-radius: 0; background: none; font-weight: 400; text-align: left; }
+#calendar .rows .dot:not([class*=" c-"]) { border: 2px solid var(--muted); background: none; } /* no color chosen */
+#calendar-title:focus-visible { outline: none; } /* focused only to be read out */
 :is(#calendar, #feed) .field input { width: 100%; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--card); font-weight: 400; }
 #calendar .check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 4px; }
 #calendar .check input { width: 20px; height: 20px; accent-color: var(--accent); }

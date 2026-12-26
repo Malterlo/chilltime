@@ -11,8 +11,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <script src="theme.js?v=fa2f32b706"></script>
   <link rel="stylesheet" href="tokens.css?v=c8b25fe31e">
-  <link rel="stylesheet" href="styles.css?v=d2f390df17">
-  <script type="module" src="app.js?v=176dcc9948"></script>
+  <link rel="stylesheet" href="styles.css?v=fdbf63b4cc">
+  <script type="module" src="app.js?v=2529a03fb7"></script>
 </head>
 <body class="signed-out">
   <section id="welcome">
@@ -176,9 +176,10 @@
 
   <dialog id="calendar" aria-labelledby="calendar-title">
     <form id="calendar-form" novalidate>
-      <h2 id="calendar-title">Google Calendar</h2>
-      <p>Updates about every hour, when you open the app, or when you press Update now. To change these times, use Google Calendar.</p>
+      <h2 id="calendar-title" tabindex="-1">Google Calendar</h2>
+      <p id="calendar-intro">Connect more than one, such as work and personal, to see them all here. Each updates about every hour, when you open the app, or when you press Update now. To change these times, use Google Calendar.</p>
       <p id="calendar-text"></p>
+      <ul id="calendar-list" class="rows"></ul>
       <div id="calendar-setup">
         <ol>
           <li>On a computer, open <a href="https://calendar.google.com/calendar/r/settings" target="_blank" rel="noopener noreferrer">Google Calendar settings</a>.</li>
@@ -186,14 +187,20 @@
           <li>Copy the <b>Secret address in iCal format</b> and paste it here.</li>
         </ol>
         <label class="field">Secret address <input id="calendar-link" type="url" maxlength="1000" autocomplete="off" spellcheck="false" placeholder="https://calendar.google.com/calendar/ical/…"></label>
-        <label class="check"><input id="calendar-all-day" type="checkbox"> Count all-day events as busy</label>
         <p class="note">Anyone with that address can read your calendar, so it is stored encrypted and never shown again. The names of your events are kept so you can see them here. Your groups only see when you are busy.</p>
+      </div>
+      <div id="calendar-look">
+        <label class="field">Name <input id="calendar-name" type="text" maxlength="40" autocomplete="off" placeholder="Work"></label>
+        <fieldset id="calendar-colors" class="colors"><legend>Color</legend></fieldset>
+        <label class="check"><input id="calendar-all-day" type="checkbox"> Count all-day events as busy</label>
       </div>
       <p id="calendar-note" role="status"></p>
       <button id="calendar-connect" class="primary">Connect</button>
       <button id="calendar-sync" class="primary" type="button">Update now</button>
+      <button id="calendar-add" type="button">Add another calendar</button>
       <button id="calendar-change" type="button">Use a different address</button>
       <button id="calendar-leave" class="danger" type="button">Disconnect</button>
+      <button id="calendar-back" type="button">Back to your calendars</button>
       <button id="calendar-close" type="button">Close</button>
     </form>
   </dialog>
