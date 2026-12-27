@@ -213,6 +213,9 @@ svg { flex: none; }
 .note { margin: 6px 0; color: var(--muted); font-size: .875rem; }
 .page :is(h1 + .note, header .note) { margin-block: 2px 0; font-size: 1rem; }
 .page h2 + .note { margin: -4px 0 10px; }
+.date-now { display: flex; flex-wrap: wrap; gap: 0 12px; margin: 0 0 4px; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.date-now time { color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) { .date-now { font-size: 1.5rem; } }
 .rows + .note { margin: 10px 0; }
 .hint { margin: 8px 0; padding: 10px 12px; border: 2px dashed var(--ink-yellow); border-radius: var(--radius); background: var(--draft); color: var(--text); }
 .page .hint a { color: inherit; font-weight: 600; }
