@@ -28,6 +28,9 @@ button:disabled { opacity: .5; cursor: default; }
 
 h1 { margin: 0; font-size: 1.25rem; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
 .brand { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.25rem; font-weight: 800; }
+.brand span { line-height: 1.2; }
+.brand small { display: block; color: var(--muted); font-size: .8125rem; font-weight: 500; }
+#welcome .brand small { font-size: 1rem; }
 #calendar-page header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; }
 nav { display: flex; gap: 4px; flex: none; }
 
@@ -579,7 +582,8 @@ dialog button { display: block; width: 100%; margin-top: 8px; }
   :root:not([data-theme="dark"]) body::before { content: ""; position: fixed; inset: 0 0 auto; z-index: 6; height: 6px; background: var(--top); }
   body { flex-direction: row; }
   #tabs { flex-direction: column; gap: 4px; width: 232px; padding: 20px 12px; border: 0; border-right: 1px solid var(--line); overflow-y: auto; }
-  #tabs .brand { display: flex; padding: 0 14px 20px; font-size: 1.125rem; }
+  #tabs .brand { display: flex; padding: 0 0 20px 14px; font-size: 1.125rem; }
+  #tabs .brand small { font-size: .75rem; white-space: nowrap; }
   #tabs a { flex: none; flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 48px; padding: 0 14px; font-size: 1rem; }
   #tabs a:hover { background: var(--surface); }
   #tabs a[aria-current] { background: color-mix(in srgb, var(--accent) var(--soft), var(--card)); color: var(--text); }

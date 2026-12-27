@@ -2,7 +2,7 @@
   "id": "./",
   "name": "ChillTime",
   "short_name": "ChillTime",
-  "description": "Find a time when everyone is free.",
+  "description": "See when everyone’s free.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
