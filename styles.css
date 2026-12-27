@@ -441,6 +441,10 @@ form.stack > details[open] > summary::after { margin-top: 6px; rotate: 225deg; }
 .msg.me { align-self: flex-end; border-radius: 16px 16px 5px 16px; border-color: transparent; background: var(--accent); color: var(--on-accent); }
 #peek { min-height: 44px; padding: 8px 14px; border-radius: 16px 16px 16px 5px; font-size: .9375rem; line-height: 1.35; text-align: left; white-space: pre-line; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 #peek:empty { display: none; }
+/* Answers to the open question. */
+#answers { display: flex; flex-wrap: wrap; gap: 8px; }
+#answers button { min-height: 44px; padding: 0 16px; border-radius: 22px; font-weight: 600; }
+#answers button:last-child { border-color: transparent; background: none; color: var(--muted); }
 #send { display: grid; place-items: center; flex: none; width: 48px; border-radius: 14px; padding: 0; }
 @media (max-width: 899px) {
   #chat:not(.open) :is(#chat-head, #log) { display: none; }
@@ -453,6 +457,7 @@ form.stack > details[open] > summary::after { margin-top: 6px; rotate: 225deg; }
   .page:has(.dock) { padding-bottom: 92px; }
   /* Left-handed: the buttons on the right change places with what is on their left. */
   [data-hand="left"] {
+    #answers { flex-direction: row-reverse; justify-content: flex-start; }
     .page .dock { right: auto; left: 16px; }
     #calendar-page header, #form, #actions, .line:has(> :is(button, .button, nav)), .rows li:has(> :is(button, .button)) { flex-direction: row-reverse; justify-content: flex-end; }
     .empty button { justify-self: start; }
