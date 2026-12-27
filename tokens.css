@@ -48,6 +48,8 @@
   --ink-yellow: #7c5c01;
   --ink-gray: #556564;
 }
+/* A computer has room for hours that are easy to read. The day scrolls, and opens where it matters. */
+@media (min-width: 900px) { :root { --hour: max(3.25rem, (100dvh - 300px) / 18); } }
 /* theme.js sets this from the choice in Settings, or from the device. */
 :root[data-theme="dark"] {
   color-scheme: dark;
