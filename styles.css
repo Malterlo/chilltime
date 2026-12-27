@@ -447,7 +447,7 @@ form.stack > details[open] > summary::after { margin-top: 6px; rotate: 225deg; }
 #toast button:focus-visible { outline-color: currentColor; outline-offset: -4px; }
 
 /* Chat */
-#chat-edge { display: none; }
+#chat-edge, #dim { display: none; }
 #chat { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--bg); min-height: 0; }
 #options { display: flex; flex-direction: column; }
 #options label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
@@ -475,6 +475,10 @@ form.stack > details[open] > summary::after { margin-top: 6px; rotate: 225deg; }
   #chat-open { grid-area: 3 / 2; display: grid; place-items: center; width: 48px; height: 48px; margin: 10px 12px 10px 0; padding: 0; border-radius: 14px; }
   #calendar-page #scroller { border-bottom: 1px solid var(--line); }
   #chat { grid-row: 4; padding-top: 0; border-top: 0; }
+  /* The open chat is a sheet, and the rest is dark. Not while a draft waits to be saved: it is on the calendar. */
+  #chat.open { position: relative; z-index: 7; padding-top: 14px; border-radius: 20px 20px 0 0; }
+  #dim { position: fixed; inset: 0; z-index: 6; display: block; background: #0007; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  #calendar-page:has(#chat.open):is(:has(#actions[hidden]), :has(#text:focus)) #dim { opacity: 1; pointer-events: auto; }
   #scroller, #log { scrollbar-width: none; }
   #prev, #next, nav:has(> .back-today) .square, nav:has(> .here) { display: none; } /* swipe instead */
   /* A page's main button floats in reach of a thumb: just above the tabs, which are 57px tall. */
