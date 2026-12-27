@@ -427,6 +427,7 @@ h1:focus-visible { outline: none; } /* focused only to be read out */
 .final { display: grid; gap: 4px; margin: 16px 0; padding: 20px; border-radius: var(--round); background: var(--accent); color: var(--on-accent); }
 .final b { font-size: 1.5rem; line-height: 1.2; }
 summary { min-height: 44px; margin-top: 20px; padding-top: 10px; cursor: pointer; }
+.past summary { margin-top: 8px; color: var(--muted); font-weight: 600; }
 h1 + form.stack { margin-top: 20px; }
 .page form.stack > details { padding: 0 16px; border: 1px solid var(--line); border-radius: var(--round); background: var(--card); }
 .page form.stack > details[open] { padding-bottom: 16px; }
